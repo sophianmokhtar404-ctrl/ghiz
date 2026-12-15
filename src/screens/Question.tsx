@@ -8,6 +8,7 @@ import { DEMO_RUN_REWARD, EMPTY_WALLET, applyGrant } from '../prizes/rewards';
 import { currentTurn, questionById, questionsInRun } from '../quiz/run';
 import { playerById } from '../quiz/room';
 import { useQuiz } from '../quiz/QuizProvider';
+import { channelLink, track } from '../analytics';
 
 function Scoreboard() {
     const { run } = useQuiz();
@@ -61,6 +62,13 @@ function RunResults() {
                 : <button type="button" className="gh-btn gh-btn--gold" onClick={() => start(run.modeId)}>جولة جديدة</button>}
             <Link className="gh-btn gh-btn--ghost" to="/leaders">المتصدرون</Link>
             <Link className="gh-btn gh-btn--ghost" to="/">الرئيسية</Link>
+            <a
+                className="gh-btn gh-btn--ghost"
+                href={channelLink()}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => track('channel_click', { placement: 'result', channel: 'youtube' })}
+            >قناتنا على يوتيوب</a>
         </div>
     </div>;
 }

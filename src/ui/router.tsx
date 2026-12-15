@@ -1,4 +1,5 @@
 import React, { createContext, useCallback, useContext, useMemo, useState } from 'react';
+import { track } from '../analytics';
 
 type RouterValue = { path: string; navigate: (to: string) => void };
 
@@ -10,6 +11,7 @@ export function RouterProvider({ children, initial = '/' }: { children: React.Re
     const [path, setPath] = useState(initial);
     const navigate = useCallback((to: string) => {
         setPath(to);
+        track('page_view', { page_path: to });
         try {
             window.scrollTo({ top: 0 });
         } catch {

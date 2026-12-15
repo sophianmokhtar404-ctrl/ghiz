@@ -9,6 +9,7 @@ import { CATEGORIES } from '../data/categories';
 import { questionOfTheDay, todayLabel } from '../data/daily';
 import { QUESTIONS } from '../data/questions';
 import { ar, arNumber } from '../lib/format';
+import { appShareLink, channelLink, track } from '../analytics';
 import { availableCount } from '../quiz/run';
 import { useQuiz } from '../quiz/QuizProvider';
 
@@ -72,6 +73,34 @@ export function HomeScreen() {
         <section className="gh-section">
             <h2 className="gh-section__title">الرعاة</h2>
             <SponsorCard />
+        </section>
+
+        <section className="gh-section">
+            <h2 className="gh-section__title">قناتنا</h2>
+            <p className="gh-section__sub">يوميات مصر على يوتيوب.</p>
+            <div className="gh-actions">
+                <a
+                    className="gh-btn gh-btn--ghost"
+                    href={channelLink()}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => track('channel_click', { placement: 'home', channel: 'youtube' })}
+                >قناتنا على يوتيوب</a>
+                <button
+                    type="button"
+                    className="gh-btn gh-btn--ghost"
+                    onClick={() => {
+                        const url = appShareLink('home');
+                        track('share_click', { placement: 'home' });
+                        try {
+                            if (navigator.share) void navigator.share({ title: APP_NAME, text: APP_TAGLINE, url });
+                            else if (navigator.clipboard) void navigator.clipboard.writeText(url);
+                        } catch {
+                            // المشاركة مش متاحة، مفيش مشكلة
+                        }
+                    }}
+                >شارك التطبيق</button>
+            </div>
         </section>
 
         <section className="gh-section">

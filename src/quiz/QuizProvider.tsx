@@ -2,7 +2,8 @@ import React, { createContext, useCallback, useContext, useMemo, useState } from
 import { useLocalState } from '../ui/localState';
 import type { ModeId } from '../config';
 import type { CategoryId, Difficulty, Progress } from '../types';
-import { buildRun, currentTurn, type Run } from './run';
+import { buildRun, currentTurn, questionsInRun, type Run } from './run';
+import { track } from '../analytics';
 import { earnedPoints } from './scoring';
 import { createRoom } from './room';
 
@@ -33,10 +34,12 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
     }, [saved.ready, setStored]);
 
     const start = useCallback((modeId: ModeId, categoryId: CategoryId | 'mixed' = 'mixed', difficulty: Difficulty | 'all' = 'all') => {
+        track('game_start', { mode: modeId, category: categoryId, difficulty, players: 1 });
         setRun(buildRun(createRoom('solo', ['أنت']), modeId, categoryId, difficulty, progress.seen));
     }, [progress.seen]);
 
     const startParty = useCallback((names: string[], modeId: ModeId, categoryId: CategoryId | 'mixed' = 'mixed', difficulty: Difficulty | 'all' = 'all') => {
+        track('game_start', { mode: modeId, category: categoryId, difficulty, players: names.length });
         setRun(buildRun(createRoom('local', names), modeId, categoryId, difficulty, progress.seen));
     }, [progress.seen]);
 
@@ -90,6 +93,17 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
     }, [progress, run.room.mode, saveProgress]);
 
     const next = useCallback(() => {
+        if (run.index + 1 >= run.turns.length) {
+            const totalPoints = Object.values(run.points).reduce((sum, value) => sum + value, 0);
+            const totalSolved = Object.values(run.solved).reduce((sum, value) => sum + value, 0);
+            track('game_complete', {
+                mode: run.modeId,
+                questions: questionsInRun(run),
+                solved: totalSolved,
+                points: totalPoints,
+                players: run.room.players.length,
+            });
+        }
         setRun((current) => {
             const nextIndex = current.index + 1;
             const best = Math.max(...Object.values(current.solved), 0);
@@ -98,7 +112,7 @@ export function QuizProvider({ children }: { children: React.ReactNode }) {
             }
             return { ...current, index: nextIndex };
         });
-    }, [progress, saveProgress]);
+    }, [progress, run, saveProgress]);
 
     const value = useMemo<QuizValue>(() => ({
         run,
