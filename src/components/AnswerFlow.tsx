@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { AdSlot } from './AdSlot';
 import { QUESTION_SECONDS } from '../config';
 import { ar, arNumber } from '../lib/format';
 import { answerIndex, isCorrect } from '../data/questions';
@@ -70,7 +71,6 @@ export function AnswerFlow({ question, attempts, hintsLeft, onUseHint, onResolve
         return 'idle';
     };
 
-    const usedHints = hintOpen ? 1 : 0;
     const canHint = resolved === null && hintsLeft > 0 && !hintOpen;
 
     return <div className={compact ? 'gh-flow gh-flow--compact' : 'gh-flow'}>
@@ -89,7 +89,7 @@ export function AnswerFlow({ question, attempts, hintsLeft, onUseHint, onResolve
             <div className="gh-meta">
                 <span className={DIFFICULTY_CLASS[question.difficulty] ?? 'gh-badge'}>{question.difficulty}</span>
                 <span className="gh-meta__item">محاولات: {ar(Math.max(1, attempts - wrong.length))}</span>
-                <span className="gh-meta__item">تلميحات: {ar(Math.max(0, hintsLeft - usedHints))}</span>
+                <span className="gh-meta__item">تلميحات: {ar(hintsLeft)}</span>
             </div>
         </div>
 
@@ -112,6 +112,8 @@ export function AnswerFlow({ question, attempts, hintsLeft, onUseHint, onResolve
         </button>}
 
         {hintOpen && resolved === null && <p className="gh-hint">تلميح: {question.hint}</p>}
+
+        {!compact && resolved === null && <AdSlot id="rewarded_attempt" />}
 
         {resolved !== null && <div className={resolved ? 'gh-feedback gh-feedback--right' : 'gh-feedback gh-feedback--wrong'} role="status">
             <p className="gh-feedback__title">

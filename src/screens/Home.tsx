@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link } from '@instinct/files';
 import { APP_NAME, APP_TAGLINE, BANK_ASSIGNED_TOTAL, BANK_TARGET, BANK_UNASSIGNED, MODES } from '../config';
 import { AnswerFlow } from '../components/AnswerFlow';
+import { AdSlot, SponsorCard } from '../components/AdSlot';
 import { ModeIcon } from '../components/Icons';
 import { Ornament } from '../components/Ornament';
 import { CATEGORIES } from '../data/categories';
@@ -42,6 +43,8 @@ export function HomeScreen() {
             </Link>)}
         </section>
 
+        <AdSlot id="home_banner" />
+
         <Link className="gh-card gh-card--party" to="/party">
             <span className="gh-card__title">مع بعض على نفس الجهاز</span>
             <span className="gh-card__blurb">٢ إلى ٤ لاعبين، نفس الأسئلة، دور ورا دور، ونتيجة في الآخر.</span>
@@ -61,6 +64,11 @@ export function HomeScreen() {
                 footer={<p className="gh-note">سؤال اليوم يتغير كل يوم بتوقيت القاهرة. الإجابة لا تتكرر.</p>}
             />
             {!dailyAnswered && <p className="gh-note">جاوب صح في المحاولة الأولى وخد ١٠ نقاط.</p>}
+        </section>
+
+        <section className="gh-section">
+            <h2 className="gh-section__title">الرعاة</h2>
+            <SponsorCard />
         </section>
 
         <section className="gh-section">

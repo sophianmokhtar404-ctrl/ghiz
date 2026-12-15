@@ -21,6 +21,8 @@ export type Question = {
     source: QuestionSource;
     difficulty: Difficulty;
     review: ReviewState;
+    // اختياري: سؤال من راعي. فاضي في النسخة الأولى.
+    sponsor?: { name: string; note?: string };
 };
 
 export type Category = {

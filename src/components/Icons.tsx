@@ -62,3 +62,18 @@ export function CrownIcon({ className }: IconProps) {
         <path d="M2 6l4 4 6-7 6 7 4-4-2 11H4z" fill="currentColor" opacity="0.9" />
     </svg>;
 }
+
+// خلفية زخرفية: نجمة ثمانية متكررة، شفافة وخفيفة.
+export function Texture() {
+    return <svg className="gh-texture" aria-hidden="true" role="presentation" focusable="false" width="100%" height="100%">
+        <defs>
+            <pattern id="gh-star-pattern" width="44" height="44" patternUnits="userSpaceOnUse">
+                <g fill="none" stroke="#f3c14b" strokeWidth="1">
+                    <rect x="12" y="12" width="20" height="20" />
+                    <rect x="12" y="12" width="20" height="20" transform="rotate(45 22 22)" />
+                </g>
+            </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#gh-star-pattern)" />
+    </svg>;
+}

@@ -1,6 +1,7 @@
 import React from 'react';
 import { Closing, FileCard, NavLink, Route, Routes } from '@instinct/files';
 import { APP_NAME, APP_VERSION_LABEL } from './config';
+import { Texture } from './components/Icons';
 import { QuizProvider } from './quiz/QuizProvider';
 import { AchievementsScreen } from './screens/Achievements';
 import { CategoriesScreen } from './screens/Categories';
@@ -12,21 +13,23 @@ import { PrizesScreen } from './screens/Prizes';
 import { QuestionScreen } from './screens/Question';
 import { RulesScreen } from './screens/Rules';
 import { StatusScreen } from './screens/Status';
+import { StoreScreen } from './screens/Store';
 
 const NAV: { to: string; label: string; end?: boolean }[] = [
     { to: '/', label: 'الرئيسية', end: true },
-    { to: '/categories', label: 'الأقسام' },
     { to: '/play', label: 'المسابقة' },
     { to: '/achievements', label: 'إنجازاتي' },
     { to: '/party', label: 'مع بعض' },
     { to: '/leaders', label: 'المتصدرون' },
     { to: '/prizes', label: 'الجوائز' },
+    { to: '/store', label: 'المتجر' },
 ];
 
 export function App() {
     return <QuizProvider>
         <FileCard lang="ar" dir="rtl">
             <div className="gh-shell">
+                <Texture />
                 <nav className="gh-nav" aria-label="شاشات التطبيق">
                     {NAV.map((item) => <NavLink key={item.to} to={item.to} end={item.end}>{item.label}</NavLink>)}
                 </nav>
@@ -41,6 +44,7 @@ export function App() {
                     <Route path="/prizes" element={<PrizesScreen />} />
                     <Route path="/rules" element={<RulesScreen />} />
                     <Route path="/status" element={<StatusScreen />} />
+                    <Route path="/store" element={<StoreScreen />} />
                 </Routes>
             </div>
             <Closing>

@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from '@instinct/files';
+import { SponsorCard } from '../components/AdSlot';
 import { CASH_POLICY, PRIZE_KIND_LABEL, SPONSOR_PRIZES } from '../prizes/prizes';
 import { ar } from '../lib/format';
 
@@ -12,6 +13,8 @@ export function PrizesScreen() {
             <p className="gh-notice__title">عرض توضيحي فقط</p>
             <p className="gh-notice__body">الرعاة والأسماء هنا محاكاة للتصميم. مفيش استلام ولا شحن ولا دفع في النسخة الأولى.</p>
         </div>
+
+        <SponsorCard />
 
         <div className="gh-cards">
             {SPONSOR_PRIZES.map((prize, index) => <article key={prize.id} className="gh-card">
