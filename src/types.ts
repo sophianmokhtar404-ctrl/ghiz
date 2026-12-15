@@ -1,4 +1,4 @@
-export type CategoryId = 'sport' | 'cinema' | 'puzzles' | 'proverbs' | 'trivia' | 'dialect';
+export type CategoryId = 'sport' | 'cinema' | 'puzzles' | 'proverbs' | 'trivia' | 'dialect' | 'riddles';
 
 // سلّم الصعوبة الخمسة (قرار محمد، 15 ديسمبر 2026).
 export type Difficulty = 'سهل' | 'متوسط' | 'فوق المتوسط' | 'صعب' | 'صعب جدًا';
