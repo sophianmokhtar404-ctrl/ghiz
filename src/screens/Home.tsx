@@ -1,0 +1,88 @@
+import React, { useState } from 'react';
+import { Link } from '@instinct/files';
+import { APP_NAME, APP_TAGLINE, BANK_ASSIGNED_TOTAL, BANK_TARGET, BANK_UNASSIGNED, MODES } from '../config';
+import { AnswerFlow } from '../components/AnswerFlow';
+import { ModeIcon } from '../components/Icons';
+import { Ornament } from '../components/Ornament';
+import { CATEGORIES } from '../data/categories';
+import { questionOfTheDay, todayLabel } from '../data/daily';
+import { QUESTIONS } from '../data/questions';
+import { ar, arNumber } from '../lib/format';
+import { useQuiz } from '../quiz/QuizProvider';
+
+export function HomeScreen() {
+    const { start, progress } = useQuiz();
+    const daily = questionOfTheDay();
+    const [dailyAnswered, setDailyAnswered] = useState(false);
+    const available = QUESTIONS.length;
+
+    return <div className="gh-home">
+        <header className="gh-hero">
+            <Ornament className="gh-hero__ornament" />
+            <h1 className="gh-logo">{APP_NAME}</h1>
+            <p className="gh-hero__tagline">{APP_TAGLINE}</p>
+            <p className="gh-hero__stats">
+                <span>أسئلة متاحة: {ar(available)}</span>
+                <span>نقاطك: {arNumber(progress.points)}</span>
+            </p>
+        </header>
+
+        <section className="gh-modes" aria-label="أوضاع اللعب">
+            {MODES.map((mode, index) => <Link
+                key={mode.id}
+                className="gh-card gh-card--mode"
+                to="/question"
+                onClick={() => start(mode.id)}
+            >
+                <span className="gh-card__badge">{ar(index + 1)}</span>
+                <span className="gh-card__icon" aria-hidden="true"><ModeIcon variant={mode.icon} /></span>
+                <span className="gh-card__title">{mode.title}</span>
+                <span className="gh-card__blurb">{mode.blurb}</span>
+                <span className="gh-card__count">{ar(mode.target)} سؤالًا</span>
+            </Link>)}
+        </section>
+
+        <Link className="gh-card gh-card--party" to="/party">
+            <span className="gh-card__title">مع بعض على نفس الجهاز</span>
+            <span className="gh-card__blurb">٢ إلى ٤ لاعبين، نفس الأسئلة، دور ورا دور، ونتيجة في الآخر.</span>
+        </Link>
+
+        <section className="gh-section">
+            <h2 className="gh-section__title">سؤال اليوم</h2>
+            <p className="gh-section__sub">{todayLabel()}، محاولة واحدة</p>
+            <AnswerFlow
+                key={daily.id}
+                question={daily}
+                attempts={1}
+                hintsLeft={0}
+                seconds={0}
+                compact
+                onResolved={() => setDailyAnswered(true)}
+                footer={<p className="gh-note">سؤال اليوم يتغير كل يوم بتوقيت القاهرة. الإجابة لا تتكرر.</p>}
+            />
+            {!dailyAnswered && <p className="gh-note">جاوب صح في المحاولة الأولى وخد ١٠ نقاط.</p>}
+        </section>
+
+        <section className="gh-section">
+            <h2 className="gh-section__title">الأقسام</h2>
+            <div className="gh-cats">
+                {CATEGORIES.map((category) => {
+                    const have = QUESTIONS.filter((question) => question.category === category.id).length;
+                    const percent = Math.round((have / category.target) * 100);
+                    return <div key={category.id} className="gh-cat">
+                        <span className="gh-cat__name">{category.name}</span>
+                        <span className="gh-cat__count">{ar(have)} من {ar(category.target)}</span>
+                        <span className="gh-progress" aria-hidden="true"><span style={{ width: `${percent}%` }} /></span>
+                    </div>;
+                })}
+            </div>
+            <Link className="gh-btn gh-btn--gold" to="/categories">كل الأقسام</Link>
+        </section>
+
+        <p className="gh-note gh-note--status">
+            بنك الأسئلة: {ar(available)} سؤالًا في قسمين. الهدف {ar(BANK_TARGET)} سؤالًا، والأقسام المعلنة تجمع {ar(BANK_ASSIGNED_TOTAL)}،
+            وفيه {ar(BANK_UNASSIGNED)} سؤالًا بلا قسم، توزيعهم قرار مفتوح لسه مااتخذش.
+        </p>
+        <Link className="gh-btn gh-btn--ghost" to="/status">حالة قائمة القبول (١٢ بند)</Link>
+    </div>;
+}
