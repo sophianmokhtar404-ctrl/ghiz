@@ -13,7 +13,7 @@ const STATE_CLASS: Record<string, string> = {
 export function StatusScreen() {
     return <div className="gh-screen">
         <h2 className="gh-section__title">حالة النسخة الأولى</h2>
-        <p className="gh-section__sub">قائمة القبول (١٢ بند). المنجز: {ar(ACCEPTANCE_DONE)} من {ar(ACCEPTANCE.length)}.</p>
+        <p className="gh-section__sub">قائمة القبول (12 بند). المنجز: {ar(ACCEPTANCE_DONE)} من {ar(ACCEPTANCE.length)}.</p>
 
         <ol className="gh-ranks">
             {ACCEPTANCE.map((item) => <li key={item.n} className="gh-status">

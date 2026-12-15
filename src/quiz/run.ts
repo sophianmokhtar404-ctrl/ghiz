@@ -70,7 +70,7 @@ export function buildRun(room: Room, modeId: ModeId, categoryId: CategoryId | 'm
     const repeated = shuffle(pool.filter((question) => seen.includes(question.id)));
     const questions = [...fresh, ...repeated].slice(0, Math.min(mode.target, pool.length));
 
-    // نفس الأسئلة لكل اللاعبين، بالتبادل: سؤال ١ للاعب ١ ثم ٢ ثم ٣، ثم سؤال ٢، وهكذا.
+    // نفس الأسئلة لكل اللاعبين، بالتبادل: سؤال 1 للاعب 1 ثم 2 ثم 3، ثم سؤال 2، وهكذا.
     const turns: Turn[] = [];
     for (const question of questions) {
         for (const player of room.players) turns.push({ questionId: question.id, playerId: player.id });

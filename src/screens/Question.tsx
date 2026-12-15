@@ -12,9 +12,10 @@ import { useQuiz } from '../quiz/QuizProvider';
 function Scoreboard() {
     const { run } = useQuiz();
     const rows = [...run.room.players].sort((a, b) => (run.points[b.id] ?? 0) - (run.points[a.id] ?? 0));
+    const topPoints = run.points[rows[0]?.id ?? ''] ?? 0;
     return <ol className="gh-ranks">
-        {rows.map((player, index) => <li key={player.id} className="gh-rank" data-top={index === 0}>
-            <span className="gh-rank__place">{index === 0 ? <CrownIcon /> : ar(index + 1)}</span>
+        {rows.map((player, index) => <li key={player.id} className="gh-rank" data-top={(run.points[player.id] ?? 0) === topPoints}>
+            <span className="gh-rank__place">{(run.points[player.id] ?? 0) === topPoints ? <CrownIcon /> : ar(index + 1)}</span>
             <span className="gh-rank__avatar" aria-hidden="true">{player.name.slice(0, 1)}</span>
             <span className="gh-rank__name">{player.name}
                 <span className="gh-rank__country">صح: {ar(run.solved[player.id] ?? 0)}</span>
@@ -28,9 +29,10 @@ function RunResults() {
     const { run, start, progress } = useQuiz();
     const grant = applyGrant(EMPTY_WALLET, DEMO_RUN_REWARD);
     const party = run.room.mode === 'local';
-    const winner = party
-        ? [...run.room.players].sort((a, b) => (run.points[b.id] ?? 0) - (run.points[a.id] ?? 0))[0]
-        : null;
+    const ranked = [...run.room.players].sort((a, b) => (run.points[b.id] ?? 0) - (run.points[a.id] ?? 0));
+    const winner = party ? ranked[0] : null;
+    const topPoints = winner ? run.points[winner.id] ?? 0 : 0;
+    const tie = party && ranked.filter((player) => (run.points[player.id] ?? 0) === topPoints).length > 1;
     const soloSolved = run.solved[run.room.players[0].id] ?? 0;
     const totalQuestions = questionsInRun(run);
 
@@ -38,8 +40,8 @@ function RunResults() {
         <h2 className="gh-section__title">نتيجة الجولة</h2>
 
         {party ? <div className="gh-score">
-            <span className="gh-score__big">{winner ? winner.name : ''}</span>
-            <span className="gh-score__sub">الفايز بـ{arNumber(winner ? run.points[winner.id] ?? 0 : 0)} نقطة</span>
+            <span className="gh-score__big">{tie ? 'تعادل' : winner ? winner.name : ''}</span>
+            <span className="gh-score__sub">{tie ? `كل واحد بـ${arNumber(topPoints)} نقطة` : `الفايز بـ${arNumber(topPoints)} نقطة`}</span>
         </div> : <div className="gh-score">
             <span className="gh-score__big">{ar(soloSolved)} من {ar(totalQuestions)}</span>
             <span className="gh-score__sub">نقاط الجولة: {arNumber(run.points[run.room.players[0].id] ?? 0)}، وأفضل جولة: {ar(progress.bestRun)}</span>

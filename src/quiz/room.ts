@@ -21,7 +21,7 @@ export type Room = {
 export const MAX_PLAYERS = 4;
 export const MIN_PLAYERS = 2;
 
-export const DEFAULT_NAMES = ['لاعب ١', 'لاعب ٢', 'لاعب ٣', 'لاعب ٤'];
+export const DEFAULT_NAMES = ['لاعب 1', 'لاعب 2', 'لاعب 3', 'لاعب 4'];
 
 let counter = 0;
 

@@ -29,7 +29,7 @@ export function PartyScreen() {
 
     return <div className="gh-screen">
         <h2 className="gh-section__title">مع بعض على نفس الجهاز</h2>
-        <p className="gh-section__sub">٢ إلى ٤ لاعبين، نفس الأسئلة، وكل واحد بيجاوب في دوره على نفس الموبايل.</p>
+        <p className="gh-section__sub">2 إلى 4 لاعبين، نفس الأسئلة، وكل واحد بيجاوب في دوره على نفس الموبايل.</p>
 
         <div className="gh-picks" role="group" aria-label="عدد اللاعبين">
             {[2, 3, 4].map((value) => <button
@@ -72,6 +72,6 @@ export function PartyScreen() {
                 className="gh-btn gh-btn--gold"
                 to="/question"
                 onClick={() => startParty(players, modeId, categoryId, difficulty)}
-            >ابدأ، دور {players[0]?.trim() || 'لاعب ١'}</Link>}
+            >ابدأ، دور {players[0]?.trim() || 'لاعب 1'}</Link>}
     </div>;
 }

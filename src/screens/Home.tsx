@@ -9,6 +9,7 @@ import { CATEGORIES } from '../data/categories';
 import { questionOfTheDay, todayLabel } from '../data/daily';
 import { QUESTIONS } from '../data/questions';
 import { ar, arNumber } from '../lib/format';
+import { availableCount } from '../quiz/run';
 import { useQuiz } from '../quiz/QuizProvider';
 
 export function HomeScreen() {
@@ -29,7 +30,9 @@ export function HomeScreen() {
         </header>
 
         <section className="gh-modes" aria-label="أوضاع اللعب">
-            {MODES.map((mode, index) => <Link
+            {MODES.map((mode, index) => {
+                const ready = availableCount(mode.id);
+                return <Link
                 key={mode.id}
                 className="gh-card gh-card--mode"
                 to="/question"
@@ -39,15 +42,15 @@ export function HomeScreen() {
                 <span className="gh-card__icon" aria-hidden="true"><ModeIcon variant={mode.icon} /></span>
                 <span className="gh-card__title">{mode.title}</span>
                 <span className="gh-card__blurb">{mode.blurb}</span>
-                <span className="gh-card__count">{ar(mode.target)} سؤالًا</span>
-            </Link>)}
+                <span className="gh-card__count">{ready > 0 ? `المتاح الآن: ${ar(ready)} سؤالًا` : 'الأسئلة قيد التجهيز'}</span>
+            </Link>; })}
         </section>
 
         <AdSlot id="home_banner" />
 
         <Link className="gh-card gh-card--party" to="/party">
             <span className="gh-card__title">مع بعض على نفس الجهاز</span>
-            <span className="gh-card__blurb">٢ إلى ٤ لاعبين، نفس الأسئلة، دور ورا دور، ونتيجة في الآخر.</span>
+            <span className="gh-card__blurb">2 إلى 4 لاعبين، نفس الأسئلة، دور ورا دور، ونتيجة في الآخر.</span>
         </Link>
 
         <section className="gh-section">
@@ -63,7 +66,7 @@ export function HomeScreen() {
                 onResolved={() => setDailyAnswered(true)}
                 footer={<p className="gh-note">سؤال اليوم يتغير كل يوم بتوقيت القاهرة. الإجابة لا تتكرر.</p>}
             />
-            {!dailyAnswered && <p className="gh-note">جاوب صح في المحاولة الأولى وخد ١٠ نقاط.</p>}
+            {!dailyAnswered && <p className="gh-note">جاوب صح في المحاولة الأولى وخد 10 نقاط.</p>}
         </section>
 
         <section className="gh-section">
@@ -91,6 +94,6 @@ export function HomeScreen() {
             بنك الأسئلة: {ar(available)} سؤالًا في قسمين. الهدف {ar(BANK_TARGET)} سؤالًا، والأقسام المعلنة تجمع {ar(BANK_ASSIGNED_TOTAL)}،
             وفيه {ar(BANK_UNASSIGNED)} سؤالًا بلا قسم، توزيعهم قرار مفتوح لسه مااتخذش.
         </p>
-        <Link className="gh-btn gh-btn--ghost" to="/status">حالة قائمة القبول (١٢ بند)</Link>
+        <Link className="gh-btn gh-btn--ghost" to="/status">حالة قائمة القبول (12 بند)</Link>
     </div>;
 }

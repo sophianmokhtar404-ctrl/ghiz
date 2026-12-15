@@ -32,7 +32,7 @@ const questions = raw.questions.filter((question) => {
     if (!Array.isArray(question.choices) || question.choices.length !== 4) problems.push(`${label}: لازم ٤ اختيارات`);
     if (typeof question.answer !== 'number' || question.answer < 0 || question.answer >= (question.choices || []).length) problems.push(`${label}: فهرس الإجابة غير صالح`);
     if (!question.explanation || question.explanation.trim().length < 10) problems.push(`${label}: تفسير ناقص`);
-    if (!question.source || !question.source.name) problems.push(`${label}: مصدر ناقص`);
+    if (!question.source || !question.source.name || !question.source.detail) problems.push(`${label}: مصدر ناقص (الاسم والوصف إلزاميين)`);
     if (!['سهل', 'متوسط', 'صعب'].includes(question.difficulty)) problems.push(`${label}: مستوى صعوبة غير معروف`);
     if (!['مسودة', 'قيد المراجعة', 'منشور'].includes(question.review)) problems.push(`${label}: حالة مراجعة غير معروفة`);
     const normalized = (question.prompt || '').replace(/\s+/g, ' ').trim();

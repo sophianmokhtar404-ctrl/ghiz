@@ -48,7 +48,7 @@ export function App() {
                 </Routes>
             </div>
             <Closing>
-                {APP_NAME}، {APP_VERSION_LABEL}. لا جوائز فعلية ولا مدفوعات. الأسئلة المعروضة عينة ١٣ سؤالًا وكلها مسودات لم تُنشر بعد.
+                {APP_NAME}، {APP_VERSION_LABEL}. لا جوائز فعلية ولا مدفوعات. الأسئلة المعروضة عينة 13 سؤالًا وكلها مسودات لم تُنشر بعد.
             </Closing>
         </FileCard>
     </QuizProvider>;

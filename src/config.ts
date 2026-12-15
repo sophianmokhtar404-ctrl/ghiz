@@ -2,7 +2,7 @@
 // الاسم النهائي: جهبز (قرار محمد، 15 ديسمبر 2026). الاسم القديم في المواصفة: «دماغي».
 
 export const APP_NAME = 'جهبز';
-export const APP_TAGLINE = 'اختبر معلوماتك، تحدَّ الجوائز، واختبر ذكاءك';
+export const APP_TAGLINE = 'اختبر دماغك في المعلومات والجوائز والذكاء';
 export const APP_VERSION_LABEL = 'نسخة أولى قيد البناء';
 
 // هدف بنك الأسئلة كما في المواصفة.
@@ -27,7 +27,7 @@ export type Mode = {
 
 // أوضاع اللعب الثلاثة من المرجع البصري.
 export const MODES: Mode[] = [
-    { id: 'quick', title: 'اختبر معلوماتك', blurb: 'اختبار سريع من ٥ أسئلة متنوعة', target: 5, icon: 'cards' },
-    { id: 'prize', title: 'تحدى الجوائز', blurb: 'تحدي مكوّن من ٦٠ سؤالًا على مراحل', target: 60, icon: 'star' },
-    { id: 'iq', title: 'اختبر ذكاءك', blurb: '١٠ أسئلة من قسم الذكاء والألغاز', target: 10, icon: 'grid' },
+    { id: 'quick', title: 'اختبر معلوماتك', blurb: 'اختبار سريع من 5 أسئلة متنوعة', target: 5, icon: 'cards' },
+    { id: 'prize', title: 'تحدى الجوائز', blurb: 'تحدي مكوّن من 60 سؤالًا على مراحل', target: 60, icon: 'star' },
+    { id: 'iq', title: 'اختبر ذكاءك', blurb: '10 أسئلة من قسم الذكاء والألغاز', target: 10, icon: 'grid' },
 ];
