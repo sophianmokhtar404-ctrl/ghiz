@@ -5,7 +5,7 @@ import { AnswerFlow } from '../components/AnswerFlow';
 import { AdSlot, SponsorCard } from '../components/AdSlot';
 import { ModeIcon } from '../components/Icons';
 import { Ornament } from '../components/Ornament';
-import { CATEGORIES } from '../data/categories';
+import { visibleCategories } from '../data/categories';
 import { questionOfTheDay, todayLabel } from '../data/daily';
 import { QUESTIONS } from '../data/questions';
 import { ar, arNumber } from '../lib/format';
@@ -106,7 +106,7 @@ export function HomeScreen() {
         <section className="gh-section">
             <h2 className="gh-section__title">الأقسام</h2>
             <div className="gh-cats">
-                {CATEGORIES.map((category) => {
+                {visibleCategories().map((category) => {
                     const have = QUESTIONS.filter((question) => question.category === category.id).length;
                     const percent = Math.round((have / category.target) * 100);
                     return <div key={category.id} className="gh-cat">

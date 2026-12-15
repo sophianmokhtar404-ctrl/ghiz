@@ -655,3 +655,15 @@ body { background: var(--ds-page); }
 
 /* المتجر */
 .gh-price { font-size: 16px; font-weight: 800; color: var(--gh-gold); }
+
+/* أسماء اللاعبين الطويلة ما تكسرش شاشة النتيجة */
+.gh-rank__name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 42vw;
+}
+
+.gh-pick[disabled] {
+    opacity: 0.45;
+}

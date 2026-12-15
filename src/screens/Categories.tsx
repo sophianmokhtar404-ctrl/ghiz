@@ -1,6 +1,6 @@
 import React from 'react';
 import { AppLink as Link } from '../ui/router';
-import { CATEGORIES } from '../data/categories';
+import { visibleCategories } from '../data/categories';
 import { QUESTIONS } from '../data/questions';
 import { ar } from '../lib/format';
 
@@ -9,7 +9,7 @@ export function CategoriesScreen() {
         <h2 className="gh-section__title">الأقسام</h2>
         <p className="gh-section__sub">ستة أقسام معلنة. العينة الحالية في قسمين فقط.</p>
         <div className="gh-cards">
-            {CATEGORIES.map((category) => {
+            {visibleCategories().map((category) => {
                 const have = QUESTIONS.filter((question) => question.category === category.id).length;
                 const percent = Math.round((have / category.target) * 100);
                 return <div key={category.id} className="gh-card">

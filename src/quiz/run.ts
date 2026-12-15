@@ -74,7 +74,9 @@ export function availableCount(modeId: ModeId, categoryId: CategoryId | 'mixed' 
 export function buildRun(room: Room, modeId: ModeId, categoryId: CategoryId | 'mixed' = 'mixed', difficulty: Difficulty | 'all' = 'all', seen: string[] = []): Run {
     const mode = MODES.find((item) => item.id === modeId) ?? MODES[0];
     const pool = poolFor(modeId, categoryId, difficulty);
-    const target = Math.min(mode.target, pool.length);
+    // «مع بعض»: سؤالين لكل لاعب على الأقل (8 لاعبين = 16 سؤال)، ولو الأسئلة أقل نقلّل ونقولها في الشاشة.
+    const wanted = room.mode === 'local' ? Math.max(mode.target, room.players.length * 2) : mode.target;
+    const target = Math.min(wanted, pool.length);
     // منع التكرار المبالغ فيه: الأسئلة اللي اتلعبت قبل كده بتتأجل لآخر الطابور.
     const freshFirst = (list: Question[]): Question[] => [
         ...shuffle(list.filter((question) => !seen.includes(question.id))),

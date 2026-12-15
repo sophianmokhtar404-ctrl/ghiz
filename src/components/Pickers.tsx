@@ -1,7 +1,7 @@
 import React from 'react';
 import { MODES } from '../config';
 import type { ModeId } from '../config';
-import { CATEGORIES } from '../data/categories';
+import { visibleCategories } from '../data/categories';
 import type { CategoryId, Difficulty } from '../types';
 
 // 'all' هنا معناها «متدرّج»: الجولة بتصعد من سهل لصعب جدًا.
@@ -30,7 +30,7 @@ export function ModePicks({ value, onChange }: { value: ModeId; onChange: (next:
 export function CategoryPicks({ value, onChange }: { value: CategoryId | 'mixed'; onChange: (next: CategoryId | 'mixed') => void }) {
     return <div className="gh-picks" role="group" aria-label="اختر القسم">
         <button type="button" className="gh-pick" aria-pressed={value === 'mixed'} data-active={value === 'mixed'} onClick={() => onChange('mixed')}>كل الأقسام</button>
-        {CATEGORIES.map((category) => <button
+        {visibleCategories().map((category) => <button
             key={category.id}
             type="button"
             className="gh-pick"
