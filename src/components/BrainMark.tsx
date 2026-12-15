@@ -1,13 +1,25 @@
 import React from 'react';
 
-// علامة التطبيق: دماغ خطّي بسيط، مقروء حتى على 32 بكسل.
-// دهبي على شفاف، فبيشتغل على الكحلي وعلى الأبيض.
+// علامة التطبيق: دماغ بفصّين وتلافيف، بنفس مسار أيقونة التطبيق (icon.svg).
+// اللون بيجي من currentColor والتلافيف شفافة، فبتشتغل على أي خلفية.
 export function BrainMark({ className }: { className?: string }) {
     return <svg className={className} viewBox="0 0 512 512" role="presentation" aria-hidden="true" focusable="false">
-        <g fill="none" stroke="currentColor" strokeWidth="44" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M256 116c-27 0-50 13-62 32-30 5-52 30-52 60 0 12 4 23 11 32-10 11-16 25-16 40 0 33 27 60 60 60 5 26 27 46 54 46 14 0 27-6 36-15" />
-            <path d="M256 116c27 0 50 13 62 32 30 5 52 30 52 60 0 12-4 23-11 32 10 11 16 25 16 40 0 33-27 60-60 60-5 26-27 46-54 46-14 0-27-6-36-15" />
-            <path d="M256 146v242" />
+        <defs>
+            <mask id="ghiz-brain-folds">
+                <rect width="512" height="512" fill="#ffffff" />
+                <g fill="none" stroke="#000000" strokeWidth="15" strokeLinecap="round">
+                    <path d="M256 154v196" />
+                    <path d="M240 178c-18 8-30 22-34 40" />
+                    <path d="M240 234c-24 6-40 22-44 42" />
+                    <path d="M240 292c-18 6-30 18-34 32" />
+                    <path d="M272 200c20 10 32 26 34 44" />
+                    <path d="M272 268c24 8 38 24 40 44" />
+                </g>
+            </mask>
+        </defs>
+        <g fill="currentColor" mask="url(#ghiz-brain-folds)">
+            <path d="M250 148c-50 0-88 40-88 86 0 20 7 38 18 52-4 14 0 28 12 34 8 18 28 28 48 22 6 8 16 12 26 10V148h-16z" />
+            <path d="M262 148v204c10 2 20-2 26-10 20 6 40-4 48-22 12-6 16-20 12-34 11-14 18-32 18-52 0-46-38-86-88-86h-16z" />
         </g>
     </svg>;
 }
