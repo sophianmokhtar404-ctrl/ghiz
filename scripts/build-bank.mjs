@@ -33,7 +33,7 @@ const questions = raw.questions.filter((question) => {
     if (typeof question.answer !== 'number' || question.answer < 0 || question.answer >= (question.choices || []).length) problems.push(`${label}: فهرس الإجابة غير صالح`);
     if (!question.explanation || question.explanation.trim().length < 10) problems.push(`${label}: تفسير ناقص`);
     if (!question.source || !question.source.name || !question.source.detail) problems.push(`${label}: مصدر ناقص (الاسم والوصف إلزاميين)`);
-    if (!['سهل', 'متوسط', 'صعب'].includes(question.difficulty)) problems.push(`${label}: مستوى صعوبة غير معروف`);
+    if (!['سهل', 'متوسط', 'فوق المتوسط', 'صعب', 'صعب جدًا'].includes(question.difficulty)) problems.push(`${label}: مستوى صعوبة غير معروف`);
     if (!['مسودة', 'قيد المراجعة', 'منشور'].includes(question.review)) problems.push(`${label}: حالة مراجعة غير معروفة`);
     const normalized = (question.prompt || '').replace(/\s+/g, ' ').trim();
     if (seenPrompts.has(normalized)) problems.push(`${label}: سؤال مكرر مع ${seenPrompts.get(normalized)}`);
@@ -52,6 +52,7 @@ const publicQuestions = questions.map((question) => ({
     source: question.source,
     difficulty: question.difficulty,
     review: question.review,
+    short: question.short,
     answerHash: fnv1a(`${SALT}${question.id}|${question.choices[question.answer].trim()}`),
 }));
 

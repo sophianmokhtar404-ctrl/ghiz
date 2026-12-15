@@ -2,11 +2,12 @@ import React, { useState } from 'react';
 import { AppLink as Link } from '../ui/router';
 import { MODES } from '../config';
 import type { ModeId } from '../config';
-import { CategoryPicks, DifficultyPicks, ModePicks } from '../components/Pickers';
+import { DIFFICULTIES, CategoryPicks, DifficultyPicks, ModePicks } from '../components/Pickers';
 import { ar } from '../lib/format';
 import { availableCount } from '../quiz/run';
 import { MAX_PLAYERS, MIN_PLAYERS } from '../quiz/room';
 import { useQuiz } from '../quiz/QuizProvider';
+import { useLocalState } from '../ui/localState';
 import type { CategoryId, Difficulty } from '../types';
 
 export function PartyScreen() {
@@ -15,7 +16,8 @@ export function PartyScreen() {
     const [names, setNames] = useState<string[]>(['', '', '', '']);
     const [modeId, setModeId] = useState<ModeId>('quick');
     const [categoryId, setCategoryId] = useState<CategoryId | 'mixed'>('mixed');
-    const [difficulty, setDifficulty] = useState<Difficulty | 'all'>('all');
+    const [storedLevel, setStoredLevel] = useLocalState<Difficulty | 'all'>('ghiz.level.v1', 'all');
+    const difficulty: Difficulty | 'all' = DIFFICULTIES.some((item) => item.value === storedLevel) ? storedLevel : 'all';
     const mode = MODES.find((item) => item.id === modeId) ?? MODES[0];
     const available = availableCount(modeId, categoryId, difficulty);
     const players = names.slice(0, count);
@@ -58,7 +60,7 @@ export function PartyScreen() {
 
         <ModePicks value={modeId} onChange={setModeId} />
         <CategoryPicks value={categoryId} onChange={setCategoryId} />
-        <DifficultyPicks value={difficulty} onChange={setDifficulty} />
+        <DifficultyPicks value={difficulty} onChange={setStoredLevel} />
 
         <ul className="gh-rules">
             <li>الجولة: {ar(available)} سؤالًا × {ar(count)} لاعبين = {ar(turns)} دور.</li>

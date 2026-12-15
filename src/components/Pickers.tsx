@@ -4,11 +4,14 @@ import type { ModeId } from '../config';
 import { CATEGORIES } from '../data/categories';
 import type { CategoryId, Difficulty } from '../types';
 
+// 'all' هنا معناها «متدرّج»: الجولة بتصعد من سهل لصعب جدًا.
 export const DIFFICULTIES: { value: Difficulty | 'all'; label: string }[] = [
-    { value: 'all', label: 'كل المستويات' },
+    { value: 'all', label: 'متدرّج' },
     { value: 'سهل', label: 'سهل' },
     { value: 'متوسط', label: 'متوسط' },
+    { value: 'فوق المتوسط', label: 'فوق المتوسط' },
     { value: 'صعب', label: 'صعب' },
+    { value: 'صعب جدًا', label: 'صعب جدًا' },
 ];
 
 export function ModePicks({ value, onChange }: { value: ModeId; onChange: (next: ModeId) => void }) {

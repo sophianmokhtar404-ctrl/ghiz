@@ -43,6 +43,14 @@ export function questionById(id: string): Question | undefined {
     return QUESTIONS.find((question) => question.id === id);
 }
 
+// سلّم الصعوبة الخمسة بالترتيب التصاعدي.
+export const DIFFICULTY_ORDER: Difficulty[] = ['سهل', 'متوسط', 'فوق المتوسط', 'صعب', 'صعب جدًا'];
+
+export function difficultyRank(level: Difficulty): number {
+    const index = DIFFICULTY_ORDER.indexOf(level);
+    return index < 0 ? 0 : index + 1;
+}
+
 export function poolFor(modeId: ModeId, categoryId: CategoryId | 'mixed' = 'mixed', difficulty: Difficulty | 'all' = 'all'): Question[] {
     let pool = QUESTIONS.filter((question) => categoryId === 'mixed' || question.category === categoryId);
     if (modeId === 'iq' && categoryId === 'mixed') {
@@ -50,8 +58,9 @@ export function poolFor(modeId: ModeId, categoryId: CategoryId | 'mixed' = 'mixe
         if (iq.length > 0) pool = iq;
     }
     if (difficulty !== 'all') {
-        const narrowed = pool.filter((question) => question.difficulty === difficulty);
-        if (narrowed.length > 0) pool = narrowed;
+        // المستوى المختار، وبعده المستويات الأعلى لو الأسئلة مش كفاية.
+        const rank = difficultyRank(difficulty);
+        pool = pool.filter((question) => difficultyRank(question.difficulty) >= rank);
     }
     return pool;
 }
@@ -65,10 +74,51 @@ export function availableCount(modeId: ModeId, categoryId: CategoryId | 'mixed' 
 export function buildRun(room: Room, modeId: ModeId, categoryId: CategoryId | 'mixed' = 'mixed', difficulty: Difficulty | 'all' = 'all', seen: string[] = []): Run {
     const mode = MODES.find((item) => item.id === modeId) ?? MODES[0];
     const pool = poolFor(modeId, categoryId, difficulty);
+    const target = Math.min(mode.target, pool.length);
     // منع التكرار المبالغ فيه: الأسئلة اللي اتلعبت قبل كده بتتأجل لآخر الطابور.
-    const fresh = shuffle(pool.filter((question) => !seen.includes(question.id)));
-    const repeated = shuffle(pool.filter((question) => seen.includes(question.id)));
-    const questions = [...fresh, ...repeated].slice(0, Math.min(mode.target, pool.length));
+    const freshFirst = (list: Question[]): Question[] => [
+        ...shuffle(list.filter((question) => !seen.includes(question.id))),
+        ...shuffle(list.filter((question) => seen.includes(question.id))),
+    ];
+
+    let questions: Question[];
+    if (difficulty === 'all') {
+        // «متدرّج»: نصيب متساوي من الخمس مستويات، والترتيب تصاعدي إجباري،
+        // وأول سؤالين دائمًا سهلين عشان اللاعب ميمشيش من أول 10 ثواني.
+        const buckets = DIFFICULTY_ORDER.map((level) => freshFirst(pool.filter((question) => question.difficulty === level)));
+        const quotas = DIFFICULTY_ORDER.map(() => Math.floor(target / DIFFICULTY_ORDER.length));
+        let remainder = target - quotas.reduce((sum, value) => sum + value, 0);
+        for (let i = 0; i < quotas.length && remainder > 0; i += 1) {
+            quotas[i] += 1;
+            remainder -= 1;
+        }
+        const picked: Question[] = [];
+        const leftovers: Question[] = [];
+        buckets.forEach((bucket, index) => {
+            const take = Math.min(quotas[index], bucket.length);
+            picked.push(...bucket.slice(0, take));
+            leftovers.push(...bucket.slice(take));
+        });
+        if (picked.length < target) {
+            // مستوى معيّن مفيهوش أسئلة كفاية: نكمّل من الباقي.
+            picked.push(...shuffle(leftovers).slice(0, target - picked.length));
+        }
+        questions = picked.sort((a, b) => difficultyRank(a.difficulty) - difficultyRank(b.difficulty));
+        // أول سؤالين من قسمين مختلفين لو الإمكان: سؤالين لهجة ورا بعض تجربة أضعف.
+        if (questions.length > 1 && questions[1].category === questions[0].category) {
+            const rank = difficultyRank(questions[1].difficulty);
+            const swapIndex = questions.findIndex((question, index) => index > 1
+                && question.category !== questions[0].category
+                && difficultyRank(question.difficulty) === rank);
+            if (swapIndex > 1) {
+                const second = questions[1];
+                questions[1] = questions[swapIndex];
+                questions[swapIndex] = second;
+            }
+        }
+    } else {
+        questions = freshFirst(pool).slice(0, target);
+    }
 
     // نفس الأسئلة لكل اللاعبين، بالتبادل: سؤال 1 للاعب 1 ثم 2 ثم 3، ثم سؤال 2، وهكذا.
     const turns: Turn[] = [];

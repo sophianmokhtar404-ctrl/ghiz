@@ -19,7 +19,9 @@ type Props = {
 const DIFFICULTY_CLASS: Record<string, string> = {
     'سهل': 'gh-badge gh-badge--easy',
     'متوسط': 'gh-badge gh-badge--mid',
+    'فوق المتوسط': 'gh-badge gh-badge--mid',
     'صعب': 'gh-badge gh-badge--hard',
+    'صعب جدًا': 'gh-badge gh-badge--hard',
 };
 
 export function AnswerFlow({ question, attempts, hintsLeft, onUseHint, onResolved, seconds = QUESTION_SECONDS, compact = false, footer }: Props) {

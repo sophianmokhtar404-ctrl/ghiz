@@ -1,5 +1,5 @@
 // service worker بسيط: تخزين هيكل التطبيق والرد منه وقت انقطاع الشبكة.
-const CACHE = 'ghiz-shell-v1';
+const CACHE = 'ghiz-shell-v2';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon.svg'];
 
 self.addEventListener('install', (event) => {
@@ -16,6 +16,19 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
     if (event.request.method !== 'GET') return;
+    // التنقل network-first: النسخة الجديدة أولًا، والكاش وقت انقطاع الشبكة بس.
+    const isNavigation = event.request.mode === 'navigate'
+        || (event.request.headers.get('accept') || '').includes('text/html');
+    if (isNavigation) {
+        event.respondWith(
+            fetch(event.request).then((response) => {
+                const copy = response.clone();
+                caches.open(CACHE).then((cache) => cache.put('./index.html', copy)).catch(() => {});
+                return response;
+            }).catch(() => caches.match(event.request).then((hit) => hit || caches.match('./index.html'))),
+        );
+        return;
+    }
     event.respondWith(
         caches.match(event.request).then((hit) => hit || fetch(event.request).then((response) => {
             const copy = response.clone();
