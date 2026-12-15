@@ -51,7 +51,7 @@ export function HomeScreen() {
 
         <Link className="gh-card gh-card--party" to="/party">
             <span className="gh-card__title">مع بعض على نفس الجهاز</span>
-            <span className="gh-card__blurb">2 إلى 4 لاعبين، نفس الأسئلة، دور ورا دور، ونتيجة في الآخر.</span>
+            <span className="gh-card__blurb">2 إلى 8 لاعبين، نفس الأسئلة، دور ورا دور، ونتيجة في الآخر.</span>
         </Link>
 
         <section className="gh-section">
