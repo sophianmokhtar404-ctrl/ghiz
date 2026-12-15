@@ -7,7 +7,7 @@ import { ar } from '../lib/format';
 export function CategoriesScreen() {
     return <div className="gh-screen">
         <h2 className="gh-section__title">الأقسام</h2>
-        <p className="gh-section__sub">ستة أقسام معلنة. العينة الحالية في قسمين فقط.</p>
+        <p className="gh-section__sub">سبعة أقسام. الأسئلة المتاحة حاليًا موزّعة عليهم كلهم، والناقص بيتملّى بالتدريج.</p>
         <div className="gh-cards">
             {visibleCategories().map((category) => {
                 const have = QUESTIONS.filter((question) => question.category === category.id).length;

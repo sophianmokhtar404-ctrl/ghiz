@@ -29,5 +29,5 @@ export type Mode = {
 export const MODES: Mode[] = [
     { id: 'quick', title: 'اختبر معلوماتك', blurb: 'اختبار سريع من 5 أسئلة متنوعة', target: 5, icon: 'cards' },
     { id: 'prize', title: 'تحدى الجوائز', blurb: 'تحدي مكوّن من 60 سؤالًا على مراحل', target: 60, icon: 'star' },
-    { id: 'iq', title: 'اختبر ذكاءك', blurb: '10 أسئلة من قسم الذكاء والألغاز', target: 10, icon: 'grid' },
+    { id: 'iq', title: 'اختبر ذكاءك', blurb: '10 أسئلة من قسم الذكاء', target: 10, icon: 'grid' },
 ];
