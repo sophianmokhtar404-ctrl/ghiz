@@ -7,7 +7,7 @@ export const APP_VERSION_LABEL = 'نسخة أولى قيد البناء';
 
 // هدف بنك الأسئلة كما في المواصفة.
 export const BANK_TARGET = 800;
-export const BANK_ASSIGNED_TOTAL = 900; // 800 للستة أقسام + 100 لقسم «ديني» الجديد
+export const BANK_ASSIGNED_TOTAL = 800; // مجموع الأقسام الستة بعد قرار التوزيع (15 ديسمبر 2026)
 export const BANK_UNASSIGNED = BANK_TARGET - BANK_ASSIGNED_TOTAL; // 0: مفيش أسئلة بلا قسم
 
 // قواعد الجولة: القيم الرقمية في quiz/scoring.ts عشان تختبر في Node.
