@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link } from '@instinct/files';
+import { AppLink as Link } from '../ui/router';
 import { SponsorCard } from '../components/AdSlot';
 import { CASH_POLICY, PRIZE_KIND_LABEL, SPONSOR_PRIZES } from '../prizes/prizes';
 import { ar } from '../lib/format';

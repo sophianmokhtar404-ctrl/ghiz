@@ -1,6 +1,24 @@
 html, body, #root { margin: 0; min-height: 100%; }
 body { background: var(--ds-page); }
 
+/* إطار الصفحة: بيشتغل في المعاينة وفي الاستضافة المستقلة */
+.gh-page {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 24px 16px 32px;
+    background: var(--ds-page);
+    font-family: var(--ds-font-text);
+}
+.gh-closing {
+    margin: 16px 4px 0;
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--ds-ink-2);
+}
+@media (min-width: 768px) {
+    .gh-page { padding: 36px 24px 40px; }
+}
+
 /* لوحة ألوان «جهبز»: كحلي وبنفسجي غامق، ذهبي وبرتقالي للتمييز، تركواز للمسات. */
 .gh-shell {
     --gh-night: #0b1030;

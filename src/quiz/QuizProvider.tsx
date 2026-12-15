@@ -1,5 +1,5 @@
 import React, { createContext, useCallback, useContext, useMemo, useState } from 'react';
-import { useLocalState } from '@instinct/files';
+import { useLocalState } from '../ui/localState';
 import type { ModeId } from '../config';
 import type { CategoryId, Difficulty, Progress } from '../types';
 import { buildRun, currentTurn, type Run } from './run';

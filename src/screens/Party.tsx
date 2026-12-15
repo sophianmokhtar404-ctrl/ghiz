@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Link } from '@instinct/files';
+import { AppLink as Link } from '../ui/router';
 import { MODES } from '../config';
 import type { ModeId } from '../config';
 import { CategoryPicks, DifficultyPicks, ModePicks } from '../components/Pickers';

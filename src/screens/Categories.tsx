@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link } from '@instinct/files';
+import { AppLink as Link } from '../ui/router';
 import { CATEGORIES } from '../data/categories';
 import { QUESTIONS } from '../data/questions';
 import { ar } from '../lib/format';

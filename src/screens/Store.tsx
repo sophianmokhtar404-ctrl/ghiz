@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link } from '@instinct/files';
+import { AppLink as Link } from '../ui/router';
 import { AdSlot } from '../components/AdSlot';
 import { STORE_PACKS, STORE_POLICY } from '../monetization/store';
 import { ar, arNumber } from '../lib/format';

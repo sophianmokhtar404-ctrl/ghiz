@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Link } from '@instinct/files';
+import { AppLink as Link } from '../ui/router';
 import { APP_NAME, APP_TAGLINE, BANK_ASSIGNED_TOTAL, BANK_TARGET, BANK_UNASSIGNED, MODES } from '../config';
 import { AnswerFlow } from '../components/AnswerFlow';
 import { AdSlot, SponsorCard } from '../components/AdSlot';

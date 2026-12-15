@@ -1,8 +1,8 @@
 // تفعيل التثبيت والعمل أوفلاين لما التطبيق يشتغل على دومين مستقل.
 // جوه إطار المعاينة المحمي بيتجاهل نفسه بهدوء بدل ما يرمي خطأ.
 
-const MANIFEST_PATH = '/manifest.webmanifest';
-const SERVICE_WORKER_PATH = '/sw.js';
+const MANIFEST_PATH = new URL('manifest.webmanifest', document.baseURI).toString();
+const SERVICE_WORKER_PATH = new URL('sw.js', document.baseURI).toString();
 
 export function setupPwa(): void {
     try {

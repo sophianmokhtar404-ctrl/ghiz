@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link } from '@instinct/files';
+import { AppLink as Link } from '../ui/router';
 import { MAX_ATTEMPTS_PER_QUESTION, MODES, QUESTION_SECONDS } from '../config';
 import { AnswerFlow } from '../components/AnswerFlow';
 import { CrownIcon, TrophyIcon } from '../components/Icons';
