@@ -5,6 +5,7 @@ import { AnswerFlow } from '../components/AnswerFlow';
 import { AdSlot, SponsorCard } from '../components/AdSlot';
 import { ModeIcon } from '../components/Icons';
 import { Ornament } from '../components/Ornament';
+import { BrainMark } from '../components/BrainMark';
 import { visibleCategories } from '../data/categories';
 import { questionOfTheDay, todayLabel } from '../data/daily';
 import { QUESTIONS } from '../data/questions';
@@ -22,6 +23,7 @@ export function HomeScreen() {
     return <div className="gh-home">
         <header className="gh-hero">
             <Ornament className="gh-hero__ornament" />
+            <BrainMark className="gh-hero__mark" />
             <h1 className="gh-logo">{APP_NAME}</h1>
             <p className="gh-hero__tagline">{APP_TAGLINE}</p>
             <p className="gh-hero__stats">
@@ -120,8 +122,7 @@ export function HomeScreen() {
         </section>
 
         <p className="gh-note gh-note--status">
-            بنك الأسئلة: {ar(available)} سؤالًا في قسمين. الهدف {ar(BANK_TARGET)} سؤالًا، والأقسام المعلنة تجمع {ar(BANK_ASSIGNED_TOTAL)}،
-            وفيه {ar(BANK_UNASSIGNED)} سؤالًا بلا قسم، توزيعهم قرار مفتوح لسه مااتخذش.
+            بنك الأسئلة: {ar(available)} سؤالًا في سبعة أقسام. الهدف {ar(BANK_TARGET)} سؤالًا، والأقسام السبعة تجمع {ar(BANK_ASSIGNED_TOTAL)}.
         </p>
         <Link className="gh-btn gh-btn--ghost" to="/status">حالة قائمة القبول (12 بند)</Link>
     </div>;

@@ -667,3 +667,17 @@ body { background: var(--ds-page); }
 .gh-pick[disabled] {
     opacity: 0.45;
 }
+
+/* علامة الدماغ فوق اسم التطبيق */
+.gh-hero__mark {
+    display: block;
+    width: 76px;
+    height: 76px;
+    margin: 0 auto 4px;
+    color: var(--gh-gold, #f3c14b);
+    filter: drop-shadow(0 6px 14px rgba(243, 193, 75, 0.28));
+}
+
+@media (max-width: 420px) {
+    .gh-hero__mark { width: 62px; height: 62px; }
+}

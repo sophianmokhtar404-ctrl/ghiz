@@ -1,8 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="جهبز">
     <rect width="512" height="512" rx="96" fill="#0b1030" />
-    <g fill="none" stroke="#f3c14b" stroke-width="14">
-        <rect x="146" y="146" width="220" height="220" />
-        <rect x="146" y="146" width="220" height="220" transform="rotate(45 256 256)" />
+    <g fill="#f3c14b">
+        <path d="M256 116c-27 0-51 12-64 32-29 1-52 24-52 53 0 10 3 19 8 27-12 9-19 24-19 40 0 30 25 54 56 54 7 27 34 47 65 47h12c31 0 58-20 65-47 31 0 56-24 56-54 0-16-7-31-19-40 5-8 8-17 8-27 0-29-23-52-52-53-13-20-37-32-64-32z" />
     </g>
-    <circle cx="256" cy="256" r="52" fill="#35c6b8" />
+    <g fill="none" stroke="#0b1030" stroke-width="26" stroke-linecap="round">
+        <path d="M256 132v296" />
+        <path d="M204 190c22 8 34 26 34 48" />
+        <path d="M308 190c-22 8-34 26-34 48" />
+        <path d="M198 306c22 0 36-10 42-26" />
+        <path d="M314 306c-22 0-36-10-42-26" />
+    </g>
 </svg>
