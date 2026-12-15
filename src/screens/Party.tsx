@@ -4,7 +4,7 @@ import { MODES } from '../config';
 import type { ModeId } from '../config';
 import { DIFFICULTIES, CategoryPicks, DifficultyPicks, ModePicks } from '../components/Pickers';
 import { ar } from '../lib/format';
-import { availableCount } from '../quiz/run';
+import { poolSize } from '../quiz/run';
 import { MAX_PLAYERS, MIN_PLAYERS } from '../quiz/room';
 import { useQuiz } from '../quiz/QuizProvider';
 import { useLocalState } from '../ui/localState';
@@ -32,7 +32,7 @@ export function PartyScreen() {
     const rawCount = Number(savedCount);
     const count = Math.min(MAX_PLAYERS, Math.max(MIN_PLAYERS, Number.isFinite(rawCount) ? Math.round(rawCount) : MIN_PLAYERS));
     const mode = MODES.find((item) => item.id === modeId) ?? MODES[0];
-    const available = availableCount(modeId, categoryId, difficulty);
+    const available = poolSize(modeId, categoryId, difficulty);
     const wanted = Math.max(mode.target, count * QUESTIONS_PER_PLAYER);
     const questions = Math.min(available, wanted);
     const players = names.slice(0, count);

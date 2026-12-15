@@ -65,6 +65,11 @@ export function poolFor(modeId: ModeId, categoryId: CategoryId | 'mixed' = 'mixe
     return pool;
 }
 
+// عدد الأسئلة اللي في المخزون فعلًا، من غير سقف الوضع (محتاجه وضع «مع بعض»).
+export function poolSize(modeId: ModeId, categoryId: CategoryId | 'mixed' = 'mixed', difficulty: Difficulty | 'all' = 'all'): number {
+    return poolFor(modeId, categoryId, difficulty).length;
+}
+
 export function availableCount(modeId: ModeId, categoryId: CategoryId | 'mixed' = 'mixed', difficulty: Difficulty | 'all' = 'all'): number {
     const mode = MODES.find((item) => item.id === modeId);
     const pool = poolFor(modeId, categoryId, difficulty);
