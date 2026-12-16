@@ -27,7 +27,7 @@ export function StatusScreen() {
         </ol>
 
         <p className="gh-note">
-            بنك الأسئلة الحالي: {ar(BANK_META.count)} سؤالًا في قسمين، وكلها مسودات داخلية.
+            بنك الأسئلة الحالي: {ar(BANK_META.count)} سؤالًا في سبعة أقسام، وكلها مراجَعة ومنشورة.
             الهدف {ar(800)} سؤالًا.
         </p>
     </div>;

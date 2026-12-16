@@ -56,7 +56,7 @@ export function App({ initialPath = '/' }: { initialPath?: string }) {
                     <CurrentScreen />
                 </div>
                 <Closing>
-                    {APP_NAME}، {APP_VERSION_LABEL}. لا جوائز فعلية ولا مدفوعات. الأسئلة المعروضة 43 سؤالًا: 30 منها مراجَعة ومنشورة، و13 لسه مسودات.
+                    {APP_NAME}، {APP_VERSION_LABEL}. لا جوائز فعلية ولا مدفوعات. كل الأسئلة المعروضة 160 سؤالًا مراجَعة ومنشورة.
                 </Closing>
             </AppShell>
         </RouterProvider>
