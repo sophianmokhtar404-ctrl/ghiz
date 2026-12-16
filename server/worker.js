@@ -33,6 +33,7 @@ const SANDBOX_PREFIX = 'SANDBOX-';
 const TEST_NAME = /(تجربة|اختبار|sandbox|test)/i;
 const GATE_TTL_MS = 24 * 60 * 60 * 1000;
 const GATE_MAX_ATTEMPTS = 30;
+const AUTO_PURGE_AT = Date.parse('2026-12-30T18:00:00Z');
 
 function isSandboxDate(dateKey) {
     return dateKey.startsWith(SANDBOX_PREFIX);
@@ -148,6 +149,12 @@ export default {
             return new Response(null, { status: 204, headers: corsHeaders(origin) });
         }
 
+        // تنضيف احتياطي تلقائي: أول طلب بعد 30 ديسمبر 2026 20:00 (القاهرة) بينضف بيانات التجربة مرة واحدة.
+        if (Date.now() > AUTO_PURGE_AT && !(await env.GHIZ.get('purge:auto'))) {
+            await purgeTestData(env);
+            await env.GHIZ.put('purge:auto', new Date().toISOString());
+        }
+
         if (url.pathname === '/health') {
             return json({ ok: true, service: 'ghiz-api', ts: Date.now() }, 200, origin);
         }
@@ -174,8 +181,25 @@ export default {
 
         if (url.pathname === '/admin/purge' && request.method === 'POST') {
             if (!adminOk(request, env)) return json({ error: 'auth' }, 403, origin);
+            const body = await request.json().catch(() => null);
             const result = await purgeTestData(env);
-            return json({ ok: true, ...result }, 200, origin);
+            const explicit = Array.isArray(body && body.ids) ? body.ids.map((id) => String(id)).slice(0, 50) : [];
+            let removedById = 0;
+            for (const playerId of explicit) {
+                if (!playerId) continue;
+                for (const boardKey of await listKeys(env, 'board:')) {
+                    if (!/^board:\d{4}-\d{2}$/.test(boardKey)) continue;
+                    const board = (await env.GHIZ.get(boardKey, 'json')) || {};
+                    if (!board[playerId]) continue;
+                    delete board[playerId];
+                    await env.GHIZ.put(boardKey, JSON.stringify(board));
+                    removedById += 1;
+                }
+                const identity = await env.GHIZ.get(`id:${playerId}`, 'json');
+                if (identity && identity.phone) await env.GHIZ.delete(`player:${identity.phone}`);
+                await env.GHIZ.delete(`id:${playerId}`);
+            }
+            return json({ ok: true, ...result, removedById }, 200, origin);
         }
 
         if (url.pathname === '/register' && request.method === 'POST') {
