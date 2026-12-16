@@ -6,7 +6,7 @@ export const APP_TAGLINE = 'اختبر دماغك في المعلومات وال
 export const APP_VERSION_LABEL = 'نسخة أولى قيد البناء';
 
 // هدف بنك الأسئلة كما في المواصفة.
-export const BANK_TARGET = 800;
+export const BANK_TARGET = 600;
 export const BANK_ASSIGNED_TOTAL = 800; // مجموع الأقسام الستة بعد قرار التوزيع (15 ديسمبر 2026)
 export const BANK_UNASSIGNED = BANK_TARGET - BANK_ASSIGNED_TOTAL; // 0: مفيش أسئلة بلا قسم
 
