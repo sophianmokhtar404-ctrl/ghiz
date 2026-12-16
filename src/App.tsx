@@ -61,7 +61,7 @@ export function App({ initialPath = '/' }: { initialPath?: string }) {
                     <CurrentScreen />
                 </div>
                 <Closing>
-                    {APP_NAME}، {APP_VERSION_LABEL}. لا جوائز فعلية ولا مدفوعات. كل الأسئلة المعروضة 160 سؤالًا مراجَعة ومنشورة.
+                    {APP_NAME}، {APP_VERSION_LABEL}. المشاركة مجانية تمامًا ومفيش أي دفع من اللاعب. جايزة الشهر بيدفعها محمد من جيبه حسب شروط المسابقة. الأسئلة المعروضة 160 سؤالًا مراجَعة ومنشورة.
                 </Closing>
             </AppShell>
         </RouterProvider>
