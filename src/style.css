@@ -681,3 +681,19 @@ body { background: var(--ds-page); }
 @media (max-width: 420px) {
     .gh-hero__mark { width: 62px; height: 62px; }
 }
+
+/* كارت الجايزة وحقول الحساب */
+.gh-card--prize {
+    border: 1px solid rgba(243, 193, 75, 0.55);
+    background: linear-gradient(180deg, rgba(243, 193, 75, 0.12), rgba(243, 193, 75, 0.03));
+}
+
+.gh-form {
+    display: grid;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.gh-note--error {
+    color: #ff9b9b;
+}

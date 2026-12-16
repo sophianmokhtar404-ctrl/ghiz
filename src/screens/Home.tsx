@@ -5,6 +5,8 @@ import { AnswerFlow } from '../components/AnswerFlow';
 import { AdSlot, SponsorCard } from '../components/AdSlot';
 import { ModeIcon } from '../components/Icons';
 import { Ornament } from '../components/Ornament';
+import { COMPETITION } from '../competition/config';
+import { daysLeftInMonth } from '../competition/daily';
 import { BrainMark } from '../components/BrainMark';
 import { visibleCategories } from '../data/categories';
 import { questionOfTheDay, todayLabel } from '../data/daily';
@@ -31,6 +33,14 @@ export function HomeScreen() {
                 <span>نقاطك: {arNumber(progress.points)}</span>
             </p>
         </header>
+
+        <Link className="gh-card gh-card--prize" to="/daily">
+            <span className="gh-card__title">مسابقة الشهر: {arNumber(COMPETITION.totalMonthly)} جنيه</span>
+            <span className="gh-card__blurb">
+                الأول {arNumber(COMPETITION.distribution[0])} · التاني {arNumber(COMPETITION.distribution[1])} · التالت {arNumber(COMPETITION.distribution[2])} · {ar(COMPETITION.months)} شهور بس
+            </span>
+            <span className="gh-card__count">{ar(COMPETITION.dailyQuestions)} أسئلة كل يوم · باقي {ar(daysLeftInMonth())} يوم</span>
+        </Link>
 
         <section className="gh-modes" aria-label="أوضاع اللعب">
             {MODES.map((mode, index) => {

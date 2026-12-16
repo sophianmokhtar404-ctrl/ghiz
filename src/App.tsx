@@ -4,6 +4,8 @@ import { QuizProvider } from './quiz/QuizProvider';
 import { AchievementsScreen } from './screens/Achievements';
 import { CategoriesScreen } from './screens/Categories';
 import { HomeScreen } from './screens/Home';
+import { DailyScreen } from './screens/Daily';
+import { AccountScreen } from './screens/Account';
 import { LeadersScreen } from './screens/Leaders';
 import { PartyScreen } from './screens/Party';
 import { PlayScreen } from './screens/Play';
@@ -18,6 +20,7 @@ import { NavTabs, RouterProvider, useRouter } from './ui/router';
 
 const NAV = [
     { to: '/', label: 'الرئيسية' },
+    { to: '/daily', label: 'مسابقة اليوم' },
     { to: '/play', label: 'المسابقة' },
     { to: '/party', label: 'مع بعض' },
     { to: '/achievements', label: 'إنجازاتي' },
@@ -28,6 +31,8 @@ const NAV = [
 
 const SCREENS: Record<string, () => React.ReactElement> = {
     '/': HomeScreen,
+    '/daily': DailyScreen,
+    '/account': AccountScreen,
     '/categories': CategoriesScreen,
     '/play': PlayScreen,
     '/party': PartyScreen,

@@ -1,0 +1,36 @@
+// إعدادات مسابقة الجوائز الشهرية.
+// كل ما يخص الميعاد والجوائز في المكان الواحد ده، عشان تغيير تاريخ البداية يبقى سطر واحد.
+
+export const COMPETITION = {
+    title: 'مسابقة جهبز الشهرية',
+    // الجايزة من محمد شخصيًا: 1000 جنيه شهريًا، 3 شهور بس.
+    totalMonthly: 1000,
+    distribution: [500, 300, 200],
+    months: 3,
+    // تاريخ البداية لسه مفتوح — يتغير من هنا وبس. صيغة YYYY-MM-DD بتوقيت القاهرة.
+    startDate: '2026-12-20',
+    dailyQuestions: 10,
+    attemptsPerDay: 1,
+    questionSeconds: 30,
+    subscribeUrl: 'https://www.youtube.com/@Yawmiat_eg?sub_confirmation=1',
+    subscribeBonus: 50,
+    timezone: 'Africa/Cairo',
+} as const;
+
+// نقاط السؤال حسب صعوبته، لو اتحل من أول محاولة. من تاني محاولة: النص.
+export const POINTS_BY_DIFFICULTY: Record<string, number> = {
+    'سهل': 10,
+    'متوسط': 15,
+    'فوق المتوسط': 20,
+    'صعب': 25,
+    'صعب جدًا': 30,
+};
+
+// توزيع أسئلة اليوم: أصعب من الأول، وبيفضل فيه تدرّج.
+export const DAILY_MIX: { level: string; count: number }[] = [
+    { level: 'سهل', count: 2 },
+    { level: 'متوسط', count: 3 },
+    { level: 'فوق المتوسط', count: 3 },
+    { level: 'صعب', count: 1 },
+    { level: 'صعب جدًا', count: 1 },
+];
