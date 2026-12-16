@@ -134,6 +134,7 @@ export function HomeScreen() {
         <p className="gh-note gh-note--status">
             بنك الأسئلة: {ar(available)} سؤالًا في سبعة أقسام. الهدف {ar(BANK_TARGET)} سؤالًا، والأقسام السبعة تجمع {ar(BANK_ASSIGNED_TOTAL)}.
         </p>
+        <Link className="gh-btn gh-btn--ghost" to="/how">إزاي بتشتغل اللعبة؟</Link>
         <Link className="gh-btn gh-btn--ghost" to="/status">حالة قائمة القبول (12 بند)</Link>
     </div>;
 }
