@@ -127,7 +127,12 @@ export function RoomScreen() {
 
     return <div className="gh-screen">
         <h2 className="gh-section__title">غرفة {room.code}</h2>
-        <p className="gh-section__sub">{room.category === 'mixed' ? 'كل المجالات' : categoryName(room.category)} · {ar(members.length)} لاعب من {ar(8)}</p>
+        <p className="gh-section__sub">{room.category === 'mixed' ? 'كل المجالات' : categoryName(room.category)} · {ar(members.length)} في الغرفة</p>
+
+        <div className="gh-card">
+            <span className="gh-card__title">{ar(rows.length)} من {ar(8)} لعبوا</span>
+            <span className="gh-card__blurb">كل واحد يلعب في وقته، والترتيب بيتجمع آخر اليوم. أول ما حد يخلص، اسمه بيظهر تحت.</span>
+        </div>
 
         <div className="gh-card gh-card--prize">
             <span className="gh-card__title">كود الغرفة: <span dir="ltr">{room.code}</span></span>
