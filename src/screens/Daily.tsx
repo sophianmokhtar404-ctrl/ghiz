@@ -6,6 +6,8 @@ import { bannerText, phaseFor } from '../competition/phase';
 import { submitAttempt, claimBonus } from '../competition/api';
 import { markPlayed, playedTodayLocally, useIdentity } from '../competition/store';
 import { isCorrect, answerIndex } from '../data/questions';
+import { CategoryPicks } from '../components/Pickers';
+import type { CategoryId } from '../types';
 import { todayKey, todayLabel } from '../data/daily';
 import { ar, arNumber } from '../lib/format';
 import { track } from '../analytics';
@@ -14,7 +16,8 @@ type Stage = 'intro' | 'run' | 'done';
 
 export function DailyScreen() {
     const { identity } = useIdentity();
-    const questions = useMemo(() => buildDailyQuestions(), []);
+    const [categoryId, setCategoryId] = useState<CategoryId | 'mixed'>('mixed');
+    const questions = useMemo(() => buildDailyQuestions(todayKey(), categoryId), [categoryId]);
     const [stage, setStage] = useState<Stage>('intro');
     const [index, setIndex] = useState(0);
     const [wrong, setWrong] = useState<number[]>([]);
@@ -79,7 +82,7 @@ export function DailyScreen() {
         if (!identity) return;
         setSubmitState('sending');
         try {
-            await submitAttempt({ identity, dateKey: todayKey(), points: totals.current.points, totalMs: totals.current.ms });
+            await submitAttempt({ identity, dateKey: todayKey(), points: totals.current.points, totalMs: totals.current.ms, category: categoryId });
             setSubmitState('ok');
         } catch (error) {
             const code = error instanceof Error ? error.message : 'error';
@@ -129,6 +132,10 @@ export function DailyScreen() {
                 <span className="gh-card__blurb">{banner.blurb}</span>
                 <span className="gh-note">{banner.note}</span>
             </div>
+
+            {canPlay && !playedToday && <h3 className="gh-section__title">اختار مجال الأسئلة</h3>}
+            {canPlay && !playedToday && <p className="gh-section__sub">5 أسئلة من مجالك + 5 من مجالات تانية، عشان محدش يحتكر الجايزة بمجال واحد.</p>}
+            {canPlay && !playedToday && <CategoryPicks value={categoryId} onChange={setCategoryId} />}
 
             {!canPlay
                 ? <p className="gh-note">{phase === 'before' ? 'الأوضاع المجانية شغالة عادي من الرئيسية لحد ما المسابقة تفتح.' : 'المسابقة خلصت، بس الترتيب لسه موجود.'}</p>

@@ -1,4 +1,4 @@
-import type { Question } from '../types';
+import type { CategoryId, Question } from '../types';
 import { QUESTIONS } from '../data/questions';
 import { todayKey } from '../data/daily';
 import { DAILY_MIX, POINTS_BY_DIFFICULTY } from './config';
@@ -35,20 +35,58 @@ function shuffleWith<T>(items: T[], random: () => number): T[] {
 }
 
 // نفس الترتيب العشوائي لكل لاعب، لكن من غير ما نكشف الإجابة: بصمة الإجابة مربوطة بالنص نفسه.
-export function buildDailyQuestions(dateKey: string = todayKey()): Question[] {
-    const random = mulberry32(seedFrom(`ghiz-daily:${dateKey}`));
+// المجال: 5 أسئلة من المجال اللي اختاره اللاعب + 5 من مجالات تانية عشوائي.
+const RANK: Record<string, number> = { 'سهل': 1, 'متوسط': 2, 'فوق المتوسط': 3, 'صعب': 4, 'صعب جدًا': 5 };
+
+function rankOf(question: Question): number {
+    return RANK[question.difficulty] ?? 0;
+}
+
+// اختيار موزّع على مستويات الصعوبة من مخزون واحد.
+function spreadPick(pool: Question[], count: number, random: () => number): Question[] {
+    const shuffled = shuffleWith(pool, random);
+    const byLevel = ['سهل', 'متوسط', 'فوق المتوسط', 'صعب', 'صعب جدًا']
+        .map((level) => shuffled.filter((question) => question.difficulty === level));
     const picked: Question[] = [];
-    for (const slot of DAILY_MIX) {
-        const pool = QUESTIONS.filter((question) => question.difficulty === slot.level);
-        const chosen = shuffleWith(pool, random).slice(0, slot.count);
-        picked.push(...chosen);
+    let guard = 0;
+    while (picked.length < count && guard < 50) {
+        for (const bucket of byLevel) {
+            if (picked.length >= count) break;
+            const next = bucket.shift();
+            if (next) picked.push(next);
+        }
+        guard += 1;
     }
-    // لو مستوى معيّن مفيهوش أسئلة كفاية، نكمّل من الباقي.
-    if (picked.length < DAILY_MIX.reduce((sum, slot) => sum + slot.count, 0)) {
+    return picked;
+}
+
+export function buildDailyQuestions(dateKey: string = todayKey(), categoryId: CategoryId | 'mixed' = 'mixed'): Question[] {
+    const random = mulberry32(seedFrom(`ghiz-daily:${dateKey}:${categoryId}`));
+    let picked: Question[] = [];
+
+    if (categoryId === 'mixed') {
+        for (const slot of DAILY_MIX) {
+            const pool = QUESTIONS.filter((question) => question.difficulty === slot.level);
+            picked.push(...shuffleWith(pool, random).slice(0, slot.count));
+        }
+    } else {
+        const inCategory = QUESTIONS.filter((question) => question.category === categoryId);
+        const others = QUESTIONS.filter((question) => question.category !== categoryId);
+        picked = [
+            ...spreadPick(inCategory, 5, random),
+            ...shuffleWith(others, random).slice(0, 5),
+        ];
+    }
+
+    const wanted = DAILY_MIX.reduce((sum, slot) => sum + slot.count, 0);
+    if (picked.length < wanted) {
         const rest = QUESTIONS.filter((question) => !picked.includes(question));
-        picked.push(...shuffleWith(rest, random).slice(0, 10 - picked.length));
+        picked.push(...shuffleWith(rest, random).slice(0, wanted - picked.length));
     }
-    return picked.map((question) => ({ ...question, choices: shuffleWith(question.choices, random) }));
+
+    return picked
+        .sort((a, b) => rankOf(a) - rankOf(b))
+        .map((question) => ({ ...question, choices: shuffleWith(question.choices, random) }));
 }
 
 export function pointsFor(question: Question, attemptsUsed: number): number {

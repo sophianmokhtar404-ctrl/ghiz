@@ -87,7 +87,8 @@ export default {
             const already = await env.GHIZ.get(dayKey);
             if (already) return json({ error: 'already_played' }, 409, origin);
 
-            await env.GHIZ.put(dayKey, JSON.stringify({ points, totalMs, at: new Date().toISOString() }));
+            const category = String((body && body.category) || 'mixed').slice(0, 20);
+            await env.GHIZ.put(dayKey, JSON.stringify({ points, totalMs, category, at: new Date().toISOString() }));
 
             const boardKey = `board:${month}`;
             const board = (await env.GHIZ.get(boardKey, 'json')) || {};
