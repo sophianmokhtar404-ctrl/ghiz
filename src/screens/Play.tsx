@@ -37,7 +37,7 @@ export function PlayScreen() {
 
         <ul className="gh-rules">
             <li>الجولة: {ar(available)} سؤالًا متاحًا الآن من أصل {ar(mode.target)}.</li>
-            <li>لكل سؤال {ar(MAX_ATTEMPTS_PER_QUESTION)} محاولتين، ومهلة {ar(QUESTION_SECONDS)} ثانية.</li>
+            <li>لكل سؤال محاولة واحدة، ومهلة {ar(QUESTION_SECONDS)} ثانية.</li>
             <li>معاك {ar(STARTING_HINTS)} تلميحات في الجولة، والإجابة الصحيحة من أول محاولة بـ{ar(POINTS_PER_CORRECT)} نقاط.</li>
             <li>النقاط داخل اللعبة فقط، ولا تتحول لرصيد نقدي.</li>
         </ul>

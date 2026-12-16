@@ -1,5 +1,5 @@
 // قواعد الجولة والنقاط في مكان واحد، بدون أي استيراد، عشان تتنفذ في اختبار Node مباشرة.
-export const MAX_ATTEMPTS_PER_QUESTION = 2;
+export const MAX_ATTEMPTS_PER_QUESTION = 1;
 export const POINTS_PER_CORRECT = 10;
 export const POINTS_PER_ATTEMPT_SAVED = 5;
 export const STARTING_HINTS = 3;
