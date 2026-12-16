@@ -27,6 +27,7 @@ export function DailyScreen() {
     const [submitState, setSubmitState] = useState<'idle' | 'sending' | 'ok' | 'duplicate' | 'error'>('idle');
     const [bonusState, setBonusState] = useState<'idle' | 'sending' | 'ok' | 'error'>('idle');
     const totals = useRef({ points: 0, ms: 0 });
+    const timedOut = useRef(false);
     const startedAt = useRef(Date.now());
     const phase = phaseFor(todayKey());
     const banner = bannerText(phase, todayKey());
@@ -46,7 +47,8 @@ export function DailyScreen() {
     useEffect(() => {
         if (stage !== 'run' || resolved !== null) return;
         if (secondsLeft <= 0) {
-            resolve(false, wrong.length + 1);
+            timedOut.current = true;
+            resolve(false, 1);
             return;
         }
         const id = setTimeout(() => setSecondsLeft((value) => value - 1), 1000);
@@ -59,6 +61,7 @@ export function DailyScreen() {
         setIndex(0);
         setWrong([]);
         setResolved(null);
+        timedOut.current = false;
         setSecondsLeft(COMPETITION.questionSeconds);
         setSubmitState('idle');
         setStage('run');
@@ -71,9 +74,8 @@ export function DailyScreen() {
             resolve(true, wrong.length + 1);
             return;
         }
-        const nextWrong = [...wrong, choice];
-        setWrong(nextWrong);
-        if (nextWrong.length >= 2) resolve(false, nextWrong.length);
+        setWrong([choice]);
+        resolve(false, 1);
     };
 
     const finish = async () => {
@@ -102,6 +104,16 @@ export function DailyScreen() {
         setSecondsLeft(COMPETITION.questionSeconds);
         startedAt.current = Date.now();
     };
+
+    useEffect(() => {
+        if (!timedOut.current || resolved === null) return;
+        const id = setTimeout(() => {
+            timedOut.current = false;
+            next();
+        }, 1400);
+        return () => clearTimeout(id);
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [resolved]);
 
     const claimSubscribeBonus = async () => {
         if (!identity) return;
@@ -151,7 +163,7 @@ export function DailyScreen() {
 
             <ul className="gh-rules">
                 <li>{ar(COMPETITION.dailyQuestions)} أسئلة كل يوم، الترتيب من الأسهل للأصعب.</li>
-                <li>لكل سؤال {ar(COMPETITION.questionSeconds)} ثانية ومحاولتين. من أول محاولة نقطتين كاملتين، من التانية النص.</li>
+                <li>لكل سؤال {ar(COMPETITION.questionSeconds)} ثانية ومحاولة واحدة. لو الوقت خلص السؤال بيتحسب غلط وبينتقل للي بعده تلقائيًا.</li>
                 <li>التعادل بيتحل بالأسرع: مجموع وقت إجاباتك هو الفيصل.</li>
                 <li>الترتيب بيتصفّر أول كل شهر، والنقاط بتتجمع على مدار الشهر.</li>
             </ul>
@@ -207,7 +219,7 @@ export function DailyScreen() {
             <p className="gh-question">{question.prompt}</p>
             <div className="gh-meta">
                 <span className="gh-badge">{question.difficulty}</span>
-                <span className="gh-meta__item">محاولات: {ar(Math.max(1, 2 - wrong.length))}</span>
+                <span className="gh-meta__item">محاولة واحدة</span>
                 <span className="gh-meta__item">نقاطك: {arNumber(totals.current.points)}</span>
             </div>
         </div>
