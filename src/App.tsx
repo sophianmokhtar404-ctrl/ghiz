@@ -58,9 +58,15 @@ function CurrentScreen() {
     return <Screen />;
 }
 
-export function App({ initialPath = '/' }: { initialPath?: string }) {
+function hashPath(): string {
+    const hash = typeof window === 'undefined' ? '' : window.location.hash.replace(/^#/, '');
+    return hash.startsWith('/') ? hash : '/';
+}
+
+export function App({ initialPath }: { initialPath?: string }) {
+    const start = initialPath ?? hashPath();
     return <QuizProvider>
-        <RouterProvider initial={initialPath}>
+        <RouterProvider initial={start}>
             <AppShell>
                 <div className="gh-shell">
                     <Texture />
@@ -68,7 +74,7 @@ export function App({ initialPath = '/' }: { initialPath?: string }) {
                     <CurrentScreen />
                 </div>
                 <Closing>
-                    {APP_NAME}، {APP_VERSION_LABEL}. المشاركة مجانية تمامًا ومفيش أي دفع من اللاعب. جايزة الشهر بيدفعها محمد من جيبه حسب شروط المسابقة. الأسئلة المعروضة 160 سؤالًا مراجَعة ومنشورة.
+                    {APP_NAME}، {APP_VERSION_LABEL}. المشاركة مجانية تمامًا ومفيش أي دفع من اللاعب. جايزة الشهر بيدفعها محمد من جيبه حسب شروط المسابقة. الأسئلة المعروضة 179 سؤالًا مراجَعة ومنشورة.
                 </Closing>
             </AppShell>
         </RouterProvider>
