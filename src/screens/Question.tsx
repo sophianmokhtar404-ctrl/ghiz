@@ -1,6 +1,7 @@
 import React from 'react';
 import { AppLink as Link } from '../ui/router';
-import { MAX_ATTEMPTS_PER_QUESTION, MODES, QUESTION_SECONDS } from '../config';
+import { MAX_ATTEMPTS_PER_QUESTION, MODES } from '../config';
+import { secondsForDifficulty } from '../competition/config';
 import { AnswerFlow } from '../components/AnswerFlow';
 import { CrownIcon, TrophyIcon } from '../components/Icons';
 import { ar, arNumber } from '../lib/format';
@@ -112,7 +113,7 @@ export function QuestionScreen() {
             question={question}
             attempts={MAX_ATTEMPTS_PER_QUESTION}
             hintsLeft={run.hintsLeft[turn.playerId] ?? 0}
-            seconds={QUESTION_SECONDS}
+            seconds={secondsForDifficulty(question.difficulty)}
             onUseHint={spendHint}
             onResolved={(solved, usedHint, attemptsUsed) => { record(solved, usedHint, attemptsUsed); }}
             footer={<button type="button" className="gh-btn gh-btn--gold" onClick={next}>

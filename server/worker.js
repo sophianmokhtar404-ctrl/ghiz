@@ -97,7 +97,14 @@ export default {
             if (already) return json({ error: 'already_played' }, 409, origin);
 
             const category = String((body && body.category) || 'mixed').slice(0, 20);
-            await env.GHIZ.put(dayKey, JSON.stringify({ points, totalMs, category, at: new Date().toISOString() }));
+            const timesRaw = Array.isArray(body && body.times) ? body.times.slice(0, 12) : [];
+            const times = timesRaw.map((item) => ({
+                level: String((item && item.level) || '').slice(0, 12),
+                seconds: Number((item && item.seconds) || 0),
+                usedMs: Number((item && item.usedMs) || 0),
+                correct: Boolean(item && item.correct),
+            })).filter((item) => Number.isFinite(item.seconds) && Number.isFinite(item.usedMs) && item.usedMs >= 0 && item.usedMs <= 120000);
+            await env.GHIZ.put(dayKey, JSON.stringify({ points, totalMs, category, times, at: new Date().toISOString() }));
 
             const boardKey = `board:${month}`;
             const board = (await env.GHIZ.get(boardKey, 'json')) || {};

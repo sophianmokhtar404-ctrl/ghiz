@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { AppLink as Link } from '../ui/router';
-import { COMPETITION } from '../competition/config';
+import { COMPETITION, secondsForDifficulty } from '../competition/config';
 import { buildDailyQuestions, pointsFor } from '../competition/daily';
 import { bannerText, phaseFor } from '../competition/phase';
 import { submitAttempt, claimBonus } from '../competition/api';
@@ -23,11 +23,12 @@ export function DailyScreen() {
     const [index, setIndex] = useState(0);
     const [wrong, setWrong] = useState<number[]>([]);
     const [resolved, setResolved] = useState<null | boolean>(null);
-    const [secondsLeft, setSecondsLeft] = useState(COMPETITION.questionSeconds);
+    const [secondsLeft, setSecondsLeft] = useState(10);
     const [submitState, setSubmitState] = useState<'idle' | 'sending' | 'ok' | 'duplicate' | 'error'>('idle');
     const [bonusState, setBonusState] = useState<'idle' | 'sending' | 'ok' | 'error'>('idle');
     const totals = useRef({ points: 0, ms: 0 });
     const timedOut = useRef(false);
+    const log = useRef<{ level: string; seconds: number; usedMs: number; correct: boolean }[]>([]);
     const startedAt = useRef(Date.now());
     const phase = phaseFor(todayKey());
     const banner = bannerText(phase, todayKey());
@@ -39,8 +40,10 @@ export function DailyScreen() {
     const resolve = (solved: boolean, attemptsUsed: number) => {
         if (resolved !== null) return;
         const gained = solved ? pointsFor(question, attemptsUsed) : 0;
+        const usedMs = Date.now() - startedAt.current;
         totals.current.points += gained;
-        totals.current.ms += Date.now() - startedAt.current;
+        totals.current.ms += usedMs;
+        log.current.push({ level: question.difficulty, seconds: secondsForDifficulty(question.difficulty), usedMs, correct: solved });
         setResolved(solved);
     };
 
@@ -57,12 +60,13 @@ export function DailyScreen() {
 
     const start = () => {
         totals.current = { points: 0, ms: 0 };
+        log.current = [];
         startedAt.current = Date.now();
         setIndex(0);
         setWrong([]);
         setResolved(null);
         timedOut.current = false;
-        setSecondsLeft(COMPETITION.questionSeconds);
+        setSecondsLeft(secondsForDifficulty(questions[0]?.difficulty ?? 'سهل'));
         setSubmitState('idle');
         setStage('run');
         track('daily_start', { questions: questions.length });
@@ -85,7 +89,7 @@ export function DailyScreen() {
         if (!identity) return;
         setSubmitState('sending');
         try {
-            await submitAttempt({ identity, dateKey: todayKey(), points: totals.current.points, totalMs: totals.current.ms, category: categoryId, roomCode: getRoomCode() });
+            await submitAttempt({ identity, dateKey: todayKey(), points: totals.current.points, totalMs: totals.current.ms, category: categoryId, roomCode: getRoomCode(), times: log.current });
             setSubmitState('ok');
         } catch (error) {
             const code = error instanceof Error ? error.message : 'error';
@@ -98,10 +102,11 @@ export function DailyScreen() {
             void finish();
             return;
         }
+        const nextQuestion = questions[index + 1];
         setIndex(index + 1);
         setWrong([]);
         setResolved(null);
-        setSecondsLeft(COMPETITION.questionSeconds);
+        setSecondsLeft(secondsForDifficulty(nextQuestion?.difficulty ?? 'سهل'));
         startedAt.current = Date.now();
     };
 
@@ -163,7 +168,7 @@ export function DailyScreen() {
 
             <ul className="gh-rules">
                 <li>{ar(COMPETITION.dailyQuestions)} أسئلة كل يوم، الترتيب من الأسهل للأصعب.</li>
-                <li>لكل سؤال {ar(COMPETITION.questionSeconds)} ثانية ومحاولة واحدة. لو الوقت خلص السؤال بيتحسب غلط وبينتقل للي بعده تلقائيًا.</li>
+                <li>وقت السؤال بيتحدد من صعوبته: ١٠ ثواني للسهل والمتوسط، و١٥ ثانية لفوق المتوسط والصعب والصعب جدًا. لو الوقت خلص السؤال بيتحسب غلط وبينتقل للي بعده تلقائيًا.</li>
                 <li>التعادل بيتحل بالأسرع: مجموع وقت إجاباتك هو الفيصل.</li>
                 <li>الترتيب بيتصفّر أول كل شهر، والنقاط بتتجمع على مدار الشهر.</li>
             </ul>

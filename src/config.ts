@@ -13,7 +13,7 @@ export const BANK_UNASSIGNED = BANK_TARGET - BANK_ASSIGNED_TOTAL; // 0: مفيش
 // قواعد الجولة: القيم الرقمية في quiz/scoring.ts عشان تختبر في Node.
 export { MAX_ATTEMPTS_PER_QUESTION, POINTS_PER_ATTEMPT_SAVED, POINTS_PER_CORRECT, STARTING_HINTS } from './quiz/scoring';
 export const SESSION_MAX_QUESTIONS = 60;
-export const QUESTION_SECONDS = 15;
+export const QUESTION_SECONDS = 10;
 
 export type ModeId = 'quick' | 'prize' | 'iq';
 

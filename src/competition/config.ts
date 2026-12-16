@@ -12,12 +12,24 @@ export const COMPETITION = {
     startDate: '2026-12-31',
     dailyQuestions: 10,
     attemptsPerDay: 1,
-    questionSeconds: 15,
     attemptsPerQuestion: 1,
     subscribeUrl: 'https://www.youtube.com/@Yawmiat_eg?sub_confirmation=1',
     subscribeBonus: 50,
     timezone: 'Africa/Cairo',
 } as const;
+
+// وقت السؤال بالثواني حسب صعوبته: 10 للسهل والمتوسط، و15 لفوق المتوسط والصعب.
+export const SECONDS_BY_DIFFICULTY: Record<string, number> = {
+    'سهل': 10,
+    'متوسط': 10,
+    'فوق المتوسط': 15,
+    'صعب': 15,
+    'صعب جدًا': 15,
+};
+
+export function secondsForDifficulty(level: string): number {
+    return SECONDS_BY_DIFFICULTY[level] ?? 10;
+}
 
 // نقاط السؤال حسب صعوبته، لو اتحل من أول محاولة. من تاني محاولة: النص.
 export const POINTS_BY_DIFFICULTY: Record<string, number> = {

@@ -33,6 +33,7 @@ export async function submitAttempt(input: {
     totalMs: number;
     category?: string;
     roomCode?: string | null;
+    times?: { level: string; seconds: number; usedMs: number; correct: boolean }[];
 }): Promise<{ ok: true }> {
     await post<{ ok: true }>('/attempt', {
         playerId: input.identity.playerId,
@@ -42,6 +43,7 @@ export async function submitAttempt(input: {
         totalMs: input.totalMs,
         category: input.category ?? 'mixed',
         roomCode: input.roomCode ?? '',
+        times: input.times ?? [],
     });
     return { ok: true };
 }
