@@ -5,6 +5,7 @@ import { buildDailyQuestions, pointsFor } from '../competition/daily';
 import { bannerText, phaseFor } from '../competition/phase';
 import { submitAttempt, claimBonus } from '../competition/api';
 import { markPlayed, playedTodayLocally, useIdentity } from '../competition/store';
+import { getRoomCode } from '../competition/rooms';
 import { isCorrect, answerIndex } from '../data/questions';
 import { CategoryPicks } from '../components/Pickers';
 import type { CategoryId } from '../types';
@@ -82,7 +83,7 @@ export function DailyScreen() {
         if (!identity) return;
         setSubmitState('sending');
         try {
-            await submitAttempt({ identity, dateKey: todayKey(), points: totals.current.points, totalMs: totals.current.ms, category: categoryId });
+            await submitAttempt({ identity, dateKey: todayKey(), points: totals.current.points, totalMs: totals.current.ms, category: categoryId, roomCode: getRoomCode() });
             setSubmitState('ok');
         } catch (error) {
             const code = error instanceof Error ? error.message : 'error';
@@ -185,6 +186,7 @@ export function DailyScreen() {
             </div>
 
             <div className="gh-actions">
+                {getRoomCode() && <Link className="gh-btn gh-btn--gold" to="/room">ترتيب الغرفة</Link>}
                 <Link className="gh-btn gh-btn--gold" to="/leaders">ترتيب الشهر</Link>
                 <Link className="gh-btn gh-btn--ghost" to="/rules">الشروط</Link>
                 <Link className="gh-btn gh-btn--ghost" to="/">الرئيسية</Link>
