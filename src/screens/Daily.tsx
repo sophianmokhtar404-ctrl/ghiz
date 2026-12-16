@@ -113,6 +113,8 @@ export function DailyScreen() {
                 <li>التعادل بيتحل بالأسرع: مجموع وقت إجاباتك هو الفيصل.</li>
                 <li>الترتيب بيتصفّر أول كل شهر، والنقاط بتتجمع على مدار الشهر.</li>
             </ul>
+
+            <Link className="gh-btn gh-btn--ghost" to="/rules">شروط المسابقة كاملة</Link>
         </div>;
     }
 
@@ -135,6 +137,7 @@ export function DailyScreen() {
 
             <div className="gh-actions">
                 <Link className="gh-btn gh-btn--gold" to="/leaders">ترتيب الشهر</Link>
+                <Link className="gh-btn gh-btn--ghost" to="/rules">الشروط</Link>
                 <Link className="gh-btn gh-btn--ghost" to="/">الرئيسية</Link>
             </div>
         </div>;
