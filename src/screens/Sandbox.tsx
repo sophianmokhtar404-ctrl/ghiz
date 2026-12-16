@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { openSandboxGate, sandboxGateStatus } from '../competition/api';
 import { DailyScreen } from './Daily';
 
@@ -9,6 +9,20 @@ export function SandboxScreen() {
     const [state, setState] = useState<'idle' | 'opening' | 'open' | 'error'>('idle');
     const [message, setMessage] = useState('');
     const [started, setStarted] = useState(false);
+
+    useEffect(() => {
+        void (async () => {
+            try {
+                const status = await sandboxGateStatus();
+                if (status.open) {
+                    setMessage(`البوابة مفتوحة — المحاولات ${status.attempts || 0} من ${status.max || 30}`);
+                    setState('open');
+                }
+            } catch {
+                // البوابة مش متاحة
+            }
+        })();
+    }, []);
 
     const open = async () => {
         setState('opening');
