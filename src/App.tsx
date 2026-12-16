@@ -8,6 +8,7 @@ import { DailyScreen } from './screens/Daily';
 import { AccountScreen } from './screens/Account';
 import { RoomScreen } from './screens/Room';
 import { HowScreen } from './screens/How';
+import { SandboxScreen } from './screens/Sandbox';
 import { LeadersScreen } from './screens/Leaders';
 import { PartyScreen } from './screens/Party';
 import { PlayScreen } from './screens/Play';
@@ -37,6 +38,7 @@ const SCREENS: Record<string, () => React.ReactElement> = {
     '/daily': DailyScreen,
     '/room': RoomScreen,
     '/how': HowScreen,
+    '/sandbox': SandboxScreen,
     '/account': AccountScreen,
     '/categories': CategoriesScreen,
     '/play': PlayScreen,

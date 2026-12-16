@@ -15,7 +15,7 @@ import { track } from '../analytics';
 
 type Stage = 'intro' | 'run' | 'done';
 
-export function DailyScreen() {
+export function DailyScreen({ sandbox = false }: { sandbox?: boolean } = {}) {
     const { identity } = useIdentity();
     const [categoryId, setCategoryId] = useState<CategoryId | 'mixed'>('mixed');
     const questions = useMemo(() => buildDailyQuestions(todayKey(), categoryId), [categoryId]);
@@ -30,10 +30,11 @@ export function DailyScreen() {
     const timedOut = useRef(false);
     const log = useRef<{ level: string; seconds: number; usedMs: number; correct: boolean }[]>([]);
     const startedAt = useRef(Date.now());
+    const dayKey = sandbox ? `SANDBOX-${todayKey()}` : todayKey();
     const phase = phaseFor(todayKey());
     const banner = bannerText(phase, todayKey());
-    const canPlay = phase === 'opening' || phase === 'cash';
-    const playedToday = playedTodayLocally();
+    const canPlay = sandbox || phase === 'opening' || phase === 'cash';
+    const playedToday = sandbox ? false : playedTodayLocally();
 
     const question = questions[index];
 
@@ -84,12 +85,12 @@ export function DailyScreen() {
 
     const finish = async () => {
         setStage('done');
-        markPlayed(todayKey());
+        markPlayed(dayKey);
         track('daily_complete', { points: totals.current.points, ms: totals.current.ms });
         if (!identity) return;
         setSubmitState('sending');
         try {
-            await submitAttempt({ identity, dateKey: todayKey(), points: totals.current.points, totalMs: totals.current.ms, category: categoryId, roomCode: getRoomCode(), times: log.current });
+            await submitAttempt({ identity, dateKey: dayKey, points: totals.current.points, totalMs: totals.current.ms, category: categoryId, roomCode: getRoomCode(), times: log.current });
             setSubmitState('ok');
         } catch (error) {
             const code = error instanceof Error ? error.message : 'error';
@@ -124,7 +125,7 @@ export function DailyScreen() {
         if (!identity) return;
         setBonusState('sending');
         try {
-            await claimBonus({ identity, dateKey: todayKey() });
+            await claimBonus({ identity, dateKey: dayKey });
             setBonusState('ok');
             track('subscribe_bonus', {});
         } catch {

@@ -48,6 +48,22 @@ export async function submitAttempt(input: {
     return { ok: true };
 }
 
+export async function openSandboxGate(key: string, maxAttempts = 30): Promise<{ open: boolean; expiresAt?: number; max?: number }> {
+    const response = await fetch(`${API_BASE}/gate/open`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-gate-key': key },
+        body: JSON.stringify({ maxAttempts }),
+    });
+    if (!response.ok) throw new Error(`http_${response.status}`);
+    return (await response.json()) as { open: boolean; expiresAt?: number; max?: number };
+}
+
+export async function sandboxGateStatus(): Promise<{ open: boolean; attempts?: number; max?: number; expiresAt?: number | null }> {
+    const response = await fetch(`${API_BASE}/gate/status`);
+    if (!response.ok) throw new Error(`http_${response.status}`);
+    return (await response.json()) as { open: boolean; attempts?: number; max?: number; expiresAt?: number | null };
+}
+
 export async function fetchBoard(month: string): Promise<BoardRow[]> {
     const response = await fetch(`${API_BASE}/leaderboard?month=${encodeURIComponent(month)}`);
     if (!response.ok) throw new Error(`http_${response.status}`);
