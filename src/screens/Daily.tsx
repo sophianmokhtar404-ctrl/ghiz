@@ -1,26 +1,33 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { AppLink as Link } from '../ui/router';
 import { COMPETITION } from '../competition/config';
-import { buildDailyQuestions, daysLeftInMonth, pointsFor } from '../competition/daily';
-import { useCompetition } from '../competition/store';
-import { answerIndex, isCorrect } from '../data/questions';
-import { todayLabel } from '../data/daily';
+import { buildDailyQuestions, pointsFor } from '../competition/daily';
+import { bannerText, phaseFor } from '../competition/phase';
+import { submitAttempt, claimBonus } from '../competition/api';
+import { markPlayed, playedTodayLocally, useIdentity } from '../competition/store';
+import { isCorrect, answerIndex } from '../data/questions';
+import { todayKey, todayLabel } from '../data/daily';
 import { ar, arNumber } from '../lib/format';
 import { track } from '../analytics';
 
 type Stage = 'intro' | 'run' | 'done';
 
 export function DailyScreen() {
-    const { player, playedToday, recordResult, addBonus } = useCompetition();
+    const { identity } = useIdentity();
     const questions = useMemo(() => buildDailyQuestions(), []);
     const [stage, setStage] = useState<Stage>('intro');
     const [index, setIndex] = useState(0);
     const [wrong, setWrong] = useState<number[]>([]);
     const [resolved, setResolved] = useState<null | boolean>(null);
     const [secondsLeft, setSecondsLeft] = useState(COMPETITION.questionSeconds);
-    const [screenshotSent, setScreenshotSent] = useState(false);
+    const [submitState, setSubmitState] = useState<'idle' | 'sending' | 'ok' | 'duplicate' | 'error'>('idle');
+    const [bonusState, setBonusState] = useState<'idle' | 'sending' | 'ok' | 'error'>('idle');
     const totals = useRef({ points: 0, ms: 0 });
     const startedAt = useRef(Date.now());
+    const phase = phaseFor(todayKey());
+    const banner = bannerText(phase, todayKey());
+    const canPlay = phase === 'opening' || phase === 'cash';
+    const playedToday = playedTodayLocally();
 
     const question = questions[index];
 
@@ -49,6 +56,7 @@ export function DailyScreen() {
         setWrong([]);
         setResolved(null);
         setSecondsLeft(COMPETITION.questionSeconds);
+        setSubmitState('idle');
         setStage('run');
         track('daily_start', { questions: questions.length });
     };
@@ -64,11 +72,24 @@ export function DailyScreen() {
         if (nextWrong.length >= 2) resolve(false, nextWrong.length);
     };
 
+    const finish = async () => {
+        setStage('done');
+        markPlayed(todayKey());
+        track('daily_complete', { points: totals.current.points, ms: totals.current.ms });
+        if (!identity) return;
+        setSubmitState('sending');
+        try {
+            await submitAttempt({ identity, dateKey: todayKey(), points: totals.current.points, totalMs: totals.current.ms });
+            setSubmitState('ok');
+        } catch (error) {
+            const code = error instanceof Error ? error.message : 'error';
+            setSubmitState(code === 'already_played' ? 'duplicate' : 'error');
+        }
+    };
+
     const next = () => {
         if (index + 1 >= questions.length) {
-            recordResult({ points: totals.current.points, totalMs: totals.current.ms });
-            setStage('done');
-            track('daily_complete', { points: totals.current.points, ms: totals.current.ms });
+            void finish();
             return;
         }
         setIndex(index + 1);
@@ -78,7 +99,19 @@ export function DailyScreen() {
         startedAt.current = Date.now();
     };
 
-    if (!player) {
+    const claimSubscribeBonus = async () => {
+        if (!identity) return;
+        setBonusState('sending');
+        try {
+            await claimBonus({ identity, dateKey: todayKey() });
+            setBonusState('ok');
+            track('subscribe_bonus', {});
+        } catch {
+            setBonusState('error');
+        }
+    };
+
+    if (!identity) {
         return <div className="gh-screen">
             <h2 className="gh-section__title">مسابقة اليوم</h2>
             <p className="gh-section__sub">قبل ما تلعب، محتاجين اسمك وموبايلك عشان نعرف نحسبك في الترتيب.</p>
@@ -92,20 +125,21 @@ export function DailyScreen() {
             <p className="gh-section__sub">{todayLabel()}، محاولة واحدة في اليوم</p>
 
             <div className="gh-card gh-card--prize">
-                <span className="gh-card__title">جايزة الشهر {arNumber(COMPETITION.totalMonthly)} جنيه</span>
-                <span className="gh-card__blurb">
-                    الأول {arNumber(COMPETITION.distribution[0])} · التاني {arNumber(COMPETITION.distribution[1])} · التالت {arNumber(COMPETITION.distribution[2])}
-                </span>
-                <span className="gh-note">{ar(COMPETITION.months)} شهور بس، والمشاركة مجانية تمامًا.</span>
+                <span className="gh-card__title">{banner.title}</span>
+                <span className="gh-card__blurb">{banner.blurb}</span>
+                <span className="gh-note">{banner.note}</span>
             </div>
 
-            {playedToday
-                ? <div className="gh-card">
-                    <span className="gh-card__title">لعبت النهاردة</span>
-                    <span className="gh-card__blurb">محاولة واحدة كل يوم. ارجع بكرة ونقاطك بتتجمع على مدار الشهر.</span>
-                    <Link className="gh-btn gh-btn--ghost" to="/leaders">شوف ترتيب الشهر</Link>
-                </div>
-                : <button type="button" className="gh-btn gh-btn--gold" onClick={start}>ابدأ أسئلة النهاردة</button>}
+            {!canPlay
+                ? <p className="gh-note">{phase === 'before' ? 'الأوضاع المجانية شغالة عادي من الرئيسية لحد ما المسابقة تفتح.' : 'المسابقة خلصت، بس الترتيب لسه موجود.'}</p>
+                : playedToday
+                    ? <div className="gh-card">
+                        <span className="gh-card__title">لعبت النهاردة</span>
+                        <span className="gh-card__blurb">محاولة واحدة كل يوم، والسيرفر هو اللي بيمنع التانية. ارجع بكرة.</span>
+                        <Link className="gh-btn gh-btn--ghost" to="/leaders">شوف ترتيب الشهر</Link>
+                    </div>
+                    : <button type="button" className="gh-btn gh-btn--gold" onClick={start}>ابدأ أسئلة النهاردة</button>}
+            {!canPlay && <Link className="gh-btn gh-btn--ghost" to="/leaders">شوف الترتيب</Link>}
 
             <ul className="gh-rules">
                 <li>{ar(COMPETITION.dailyQuestions)} أسئلة كل يوم، الترتيب من الأسهل للأصعب.</li>
@@ -126,13 +160,21 @@ export function DailyScreen() {
                 <span className="gh-score__sub">وقتك: {ar(Math.round(totals.current.ms / 1000))} ثانية</span>
             </div>
 
+            <p className="gh-note">
+                {submitState === 'sending' && 'بنرفع نتيجتك للسيرفر…'}
+                {submitState === 'ok' && 'النتيجة اتسجلت على السيرفر وظهرت في ترتيب الشهر.'}
+                {submitState === 'duplicate' && 'السيرفر رفض المحاولة: إنت لعبت النهاردة بالفعل.'}
+                {submitState === 'error' && 'مش قادرين نرفع النتيجة دلوقتي. النقط محفوظة على الجهاز، جرّب تفتح الصفحة تاني.'}
+            </p>
+
             <div className="gh-card">
                 <span className="gh-card__title">اشترك في القناة وخد {ar(COMPETITION.subscribeBonus)} نقطة</span>
                 <span className="gh-card__blurb">اشترك في يوميات مصر على يوتيوب، وابعت سكرين شوت للاشتراك، والنقط بتتضاف.</span>
                 <a className="gh-btn gh-btn--ghost" href={COMPETITION.subscribeUrl} target="_blank" rel="noopener noreferrer" onClick={() => track('channel_click', { placement: 'daily_result', channel: 'youtube' })}>اشترك في القناة</a>
-                {screenshotSent
-                    ? <span className="gh-note">اتضافت {ar(COMPETITION.subscribeBonus)} نقطة. شكرًا!</span>
-                    : <button type="button" className="gh-btn gh-btn--gold" onClick={() => { addBonus(COMPETITION.subscribeBonus); setScreenshotSent(true); track('subscribe_bonus', {}); }}>بعت السكرين شوت، ضيف النقط</button>}
+                {bonusState === 'ok'
+                    ? <span className="gh-note">اتضافت {ar(COMPETITION.subscribeBonus)} نقطة على السيرفر. شكرًا!</span>
+                    : <button type="button" className="gh-btn gh-btn--gold" disabled={bonusState === 'sending'} onClick={() => void claimSubscribeBonus()}>بعت السكرين شوت، ضيف النقط</button>}
+                {bonusState === 'error' && <span className="gh-note gh-note--error">المكافأة اتاخدت قبل كده الشهر ده، أو السيرفر مش متاح.</span>}
             </div>
 
             <div className="gh-actions">

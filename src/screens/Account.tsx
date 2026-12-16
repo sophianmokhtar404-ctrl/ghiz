@@ -1,17 +1,19 @@
 import React, { useState } from 'react';
 import { AppLink as Link, useRouter } from '../ui/router';
 import { COMPETITION } from '../competition/config';
-import { isValidPhone, useCompetition } from '../competition/store';
+import { registerPlayer } from '../competition/api';
+import { isValidPhone, useIdentity } from '../competition/store';
 
 export function AccountScreen() {
-    const { player, setPlayer } = useCompetition();
+    const { identity, setIdentity } = useIdentity();
     const { navigate } = useRouter();
-    const [name, setName] = useState(player?.name ?? '');
-    const [phone, setPhone] = useState(player?.phone ?? '');
+    const [name, setName] = useState(identity?.name ?? '');
+    const [phone, setPhone] = useState(identity?.phone ?? '');
     const [error, setError] = useState('');
+    const [busy, setBusy] = useState(false);
     const [saved, setSaved] = useState(false);
 
-    const submit = (event: React.FormEvent) => {
+    const submit = async (event: React.FormEvent) => {
         event.preventDefault();
         if (name.trim().length < 3) {
             setError('اكتب اسمك بالكامل، 3 حروف على الأقل.');
@@ -22,8 +24,19 @@ export function AccountScreen() {
             return;
         }
         setError('');
-        setPlayer({ name: name.trim(), phone: phone.trim(), createdAt: player?.createdAt ?? new Date().toISOString() });
-        setSaved(true);
+        setBusy(true);
+        try {
+            const created = await registerPlayer(name.trim(), phone.trim());
+            setIdentity(created);
+            setSaved(true);
+        } catch (submitError) {
+            const code = submitError instanceof Error ? submitError.message : 'unknown';
+            setError(code === 'phone'
+                ? 'الرقم مش مقبول من السيرفر. راجعه وجرب تاني.'
+                : 'مش قادرين نوصل للسيرفر دلوقتي. جرب تاني بعد شوية.');
+        } finally {
+            setBusy(false);
+        }
     };
 
     return <div className="gh-screen">
@@ -40,24 +53,24 @@ export function AccountScreen() {
                 <input className="gh-input" type="tel" inputMode="numeric" value={phone} maxLength={11} onChange={(event) => setPhone(event.target.value.replace(/[^0-9]/g, ''))} placeholder="01xxxxxxxxx" dir="ltr" />
             </label>
             {error && <p className="gh-note gh-note--error">{error}</p>}
-            <button type="submit" className="gh-btn gh-btn--gold">احفظ بياناتي</button>
+            <button type="submit" className="gh-btn gh-btn--gold" disabled={busy}>{busy ? 'بيتسجل…' : 'احفظ بياناتي'}</button>
         </form>
 
         {saved && <div className="gh-card">
-            <span className="gh-card__title">اتحفظت</span>
-            <span className="gh-card__blurb">تقدر تبدأ مسابقة النهاردة من صفحة المسابقة اليومية.</span>
+            <span className="gh-card__title">اتسجلت على السيرفر</span>
+            <span className="gh-card__blurb">اسمك ورقمك اتسجلوا، وتقدر تبدأ مسابقة النهاردة.</span>
             <button type="button" className="gh-btn gh-btn--gold" onClick={() => navigate('/daily')}>روح للمسابقة اليومية</button>
         </div>}
 
-        {player && !saved && <div className="gh-card">
+        {identity && !saved && <div className="gh-card">
             <span className="gh-card__title">مسجل باسم</span>
-            <span className="gh-card__blurb">{player.name}، {player.phone}</span>
+            <span className="gh-card__blurb">{identity.name}، {identity.phone}</span>
             <Link className="gh-btn gh-btn--ghost" to="/daily">المسابقة اليومية</Link>
         </div>}
 
         <div className="gh-notice">
             <p className="gh-notice__title">فين بياناتك</p>
-            <p className="gh-notice__body">الاسم والموبايل محفوظين على الجهاز ده بس في النسخة الحالية. مفيش سيرفر ولا مشاركة مع حد. قبل الإعلان لازم السيرفر يتوصل عشان الترتيب يبقى بين كل اللاعبين.</p>
+            <p className="gh-notice__body">الاسم والموبايل بيتسجلوا على سيرفر المسابقة (Cloudflare) عشان الترتيب يبقى واحد لكل اللاعبين. رقمك مش بيظهر لحد، والترتيب بيظهر الاسم والنقاط بس.</p>
         </div>
     </div>;
 }

@@ -7,8 +7,9 @@ export const COMPETITION = {
     totalMonthly: 1000,
     distribution: [500, 300, 200],
     months: 3,
-    // تاريخ البداية لسه مفتوح — يتغير من هنا وبس. صيغة YYYY-MM-DD بتوقيت القاهرة.
-    startDate: '2026-12-20',
+    // التواريخ متفق عليها مع محمد (16 ديسمبر 2026)، وبتوقيت القاهرة:
+    // ليلة الافتتاح 31 ديسمبر 2026 (نقط بس)، والمسابقة بفلوس 1 يناير - 31 مارس 2027.
+    startDate: '2026-12-31',
     dailyQuestions: 10,
     attemptsPerDay: 1,
     questionSeconds: 30,
