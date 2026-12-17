@@ -3,7 +3,7 @@
 import type { Question } from '../types';
 
 export const BANK_META = {
-    "generatedAt": "2026-12-17T13:44:23.446Z",
+    "generatedAt": "2026-12-17T13:45:08.347Z",
     "publishedOnly": true,
     "count": 179,
     "byCategory": {
