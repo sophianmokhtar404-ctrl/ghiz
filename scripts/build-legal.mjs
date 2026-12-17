@@ -156,7 +156,7 @@ function page({ title, description, current, body }) {
     <body>
         <div class="page">
             <div class="top">
-                <a class="brand" href="./"><img src="./icon.svg" alt="" />جهبز</a>
+                <a class="brand" href="./"><img src="./icon-transparent.svg" alt="" />جهبز</a>
                 <nav>
                     <a href="./how.html"${current === 'how' ? ' aria-current="page"' : ''}>طريقة اللعب</a>
                     <a href="./rules.html"${current === 'rules' ? ' aria-current="page"' : ''}>الشروط</a>

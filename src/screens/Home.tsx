@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { AppLink as Link } from '../ui/router';
-import { APP_NAME, APP_TAGLINE, BANK_ASSIGNED_TOTAL, BANK_TARGET, BANK_UNASSIGNED, MODES } from '../config';
+import { APP_NAME, APP_TAGLINE, MODES } from '../config';
 import { AnswerFlow } from '../components/AnswerFlow';
 import { AdSlot, HAS_SPONSOR, SponsorCard } from '../components/AdSlot';
 import { ModeIcon } from '../components/Icons';
@@ -132,9 +132,9 @@ export function HomeScreen() {
         </section>
 
         <p className="gh-note gh-note--status">
-            بنك الأسئلة: {ar(available)} سؤالًا في سبعة أقسام. الهدف {ar(BANK_TARGET)} سؤالًا، والأقسام السبعة تجمع {ar(BANK_ASSIGNED_TOTAL)}.
+            بنك الأسئلة: {ar(available)} سؤالًا في سبعة أقسام، كلها مراجَعة ومنشورة.
         </p>
         <Link className="gh-btn gh-btn--ghost" to="/how">إزاي بتشتغل اللعبة؟</Link>
-        <Link className="gh-btn gh-btn--ghost" to="/status">حالة قائمة القبول (12 بند)</Link>
+        <Link className="gh-btn gh-btn--ghost" to="/rules">شروط المسابقة</Link>
     </div>;
 }
