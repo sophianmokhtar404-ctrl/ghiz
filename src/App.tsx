@@ -29,8 +29,8 @@ const NAV = [
     { to: '/party', label: 'مع بعض' },
     { to: '/achievements', label: 'إنجازاتي' },
     { to: '/leaders', label: 'المتصدرون' },
-    { to: '/prizes', label: 'الجوائز' },
-    { to: '/store', label: 'المتجر' },
+    // «الجوائز» و«المتجر» مخفيين من القائمة دلوقتي (قرار 17 ديسمبر 2026):
+    // شاشة الجوائز عرض توضيحي، والمتجر فيه أسعار، والاتنين بيتناقضوا مع «اللعب مجاني».
 ];
 
 const SCREENS: Record<string, () => React.ReactElement> = {
