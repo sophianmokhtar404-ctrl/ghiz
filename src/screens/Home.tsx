@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { AppLink as Link } from '../ui/router';
 import { APP_NAME, APP_TAGLINE, BANK_ASSIGNED_TOTAL, BANK_TARGET, BANK_UNASSIGNED, MODES } from '../config';
 import { AnswerFlow } from '../components/AnswerFlow';
-import { AdSlot, SponsorCard } from '../components/AdSlot';
+import { AdSlot, HAS_SPONSOR, SponsorCard } from '../components/AdSlot';
 import { ModeIcon } from '../components/Icons';
 import { Ornament } from '../components/Ornament';
 import { COMPETITION } from '../competition/config';
@@ -82,10 +82,10 @@ export function HomeScreen() {
             {!dailyAnswered && <p className="gh-note">جاوب صح في المحاولة الأولى وخد 10 نقاط.</p>}
         </section>
 
-        <section className="gh-section">
+        {HAS_SPONSOR && <section className="gh-section">
             <h2 className="gh-section__title">الرعاة</h2>
             <SponsorCard />
-        </section>
+        </section>}
 
         <section className="gh-section">
             <h2 className="gh-section__title">قناتنا</h2>

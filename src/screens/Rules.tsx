@@ -1,35 +1,31 @@
 import React from 'react';
-import { COMPETITION } from '../competition/config';
-import { ar, arNumber } from '../lib/format';
+import { AppLink as Link } from '../ui/router';
+import terms from '../../content/terms.json';
 
+// نص الشروط نفسه في content/terms.json، والصفحة الثابتة rules.html بتتولد منه،
+// فالتطبيق واللينك اللي في وصف الإعلان بيعرضوا نفس الكلام حرفيًا.
 export function RulesScreen() {
     return <div className="gh-screen">
-        <h2 className="gh-section__title">شروط المسابقة</h2>
-        <p className="gh-section__sub">مسودة شروط للنسخة الأولى، وتحتاج مراجعة قانونية قبل الإعلان.</p>
+        <h2 className="gh-section__title">{terms.title}</h2>
+        <p className="gh-section__sub">آخر تحديث: {terms.updatedLabel}</p>
 
         <div className="gh-notice">
             <p className="gh-notice__title">الجايزة</p>
-            <p className="gh-notice__body">الجائزة يقدمها محمد طنطاوي، مالك التطبيق، من ماله الخاص. اللعب مجاني بالكامل، ومفيش أي مبلغ بيتدفع للدخول أو للمشاركة.</p>
+            <p className="gh-notice__body">{terms.prizeSentence}</p>
         </div>
 
         <ol className="gh-rules gh-rules--numbered">
-            <li>المسابقة مجانية بالكامل. مفيش رسوم دخول ولا اشتراك مدفوع ولا أي مقابل للعب. أي مبلغ مدفوع للدخول يلغي المسابقة.</li>
-            <li>الجوايز: {arNumber(COMPETITION.totalMonthly)} جنيه شهريًا، الأول {arNumber(COMPETITION.distribution[0])} والتاني {arNumber(COMPETITION.distribution[1])} والتالت {arNumber(COMPETITION.distribution[2])}، لمدة {ar(COMPETITION.months)} شهور بس من تاريخ البداية المعلن.</li>
-            <li>كل يوم {ar(COMPETITION.dailyQuestions)} أسئلة، ومحاولة واحدة في اليوم لكل حساب. النقاط بتتجمع على مدار الشهر.</li>
-            <li>وقت السؤال بيتحدد من صعوبته: 10 ثواني للسهل والمتوسط، و15 ثانية لفوق المتوسط والصعب والصعب جدًا. لو الوقت خلص السؤال بيتحسب غلط وبينتقل للي بعده تلقائيًا.</li>
-            <li>التعادل بيتحل بالأسرع: مجموع زمن الإجابات هو الفيصل، والأقل وقت يفوز.</li>
-            <li>الترتيب بيتصفّر أول كل شهر. جايزة الشهر بتتحدد بنقاط الشهر نفسه فقط.</li>
-            <li>غرف الأصحاب (لحد ٨ لاعبين) مش مسابقة منفصلة ومش بتضاعف النقط: الغرفة بتجمع محاولات اللاعبين اليومية في ترتيب لوحده للعرض بس، والفايز بيتحدد من الترتيب الشهري العام.</li>
-            <li>الفايز بيتحدد من ترتيب آخر يوم في الشهر، ويتواصل معاه على رقم الموبايل المسجل، ولازم يرد خلال مدة معلنة قبل ما الجايزة تنتقل للي بعده.</li>
-            <li>الجايزة بتتمشي بتحويل أو محفظة إلكترونية بالاسم المسجل، ومحمد هو اللي بيدفعها من جيبه، ومفيش أي راعٍ طرف فيها.</li>
-            <li>التسجيل باسم وموبايل صحيح. الحساب المكرر أو البيانات الوهمية أو محاولة التحايل على محاولة اليوم بتلغي الأهلية.</li>
-            <li>بيانات المشاركين تُستخدم في المسابقة فقط، ومش بتتشارك مع أي طرف تاني.</li>
-            <li>يحق للتنظيم استبعاد أي مشاركة مخالفة، مع إعلان السبب وإمكانية الاعتراض.</li>
+            {terms.sections.map((section) => <li key={section.title}>
+                <strong>{section.title}</strong>
+                <ul className="gh-rules">
+                    {section.items.map((item) => <li key={item}>{item}</li>)}
+                </ul>
+            </li>)}
         </ol>
 
-        <div className="gh-notice">
-            <p className="gh-notice__title">حالة المراجعة</p>
-            <p className="gh-notice__body">الشروط دي مسودة عمل، وتاريخ البداية لسه مش نهائي. قبل الإعلان: مراجعة قانونية، تثبيت تاريخ البداية، وتوصيل سيرفر للترتيب بين كل اللاعبين.</p>
+        <div className="gh-actions">
+            <Link className="gh-btn gh-btn--gold" to="/daily">ابدأ مسابقة اليوم</Link>
+            <Link className="gh-btn gh-btn--ghost" to="/how">طريقة اللعب</Link>
         </div>
     </div>;
 }

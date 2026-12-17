@@ -3,7 +3,7 @@
 
 export const APP_NAME = 'جهبز';
 export const APP_TAGLINE = 'اختبر دماغك في المعلومات والجوائز والذكاء';
-export const APP_VERSION_LABEL = 'نسخة أولى قيد البناء';
+export const APP_VERSION_LABEL = 'نسخة 17 ديسمبر 2026';
 
 // هدف بنك الأسئلة كما في المواصفة.
 export const BANK_TARGET = 600;

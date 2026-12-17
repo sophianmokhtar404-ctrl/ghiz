@@ -1,4 +1,4 @@
-import React, { createContext, useCallback, useContext, useMemo, useState } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { track } from '../analytics';
 
 type RouterValue = { path: string; navigate: (to: string) => void };
@@ -7,8 +7,25 @@ const RouterContext = createContext<RouterValue>({ path: '/', navigate: () => un
 
 // تنقل داخلي بحالة React، بدون تغيير عنوان الصفحة.
 // السبب: نسخة المعاينة بتشتغل جوه إطار محمي وعنوانها بيستخدم الـhash لتصريح المحتوى.
+// مسار من الـhash في العنوان: #/rules -> /rules. بيرجع null لو مفيش hash صالح.
+export function readHashPath(): string | null {
+    if (typeof window === 'undefined') return null;
+    const hash = window.location.hash.replace(/^#/, '');
+    return hash.startsWith('/') ? hash : null;
+}
+
 export function RouterProvider({ children, initial = '/' }: { children: React.ReactNode; initial?: string }) {
     const [path, setPath] = useState(initial);
+    // تغيير الـhash في العنوان (زرار الرجوع، أو فتح لينك مباشر) بيفتح الشاشة الصح.
+    // بنقرا الـhash بس ومش بنكتب فيه، عشان نسخة المعاينة بتستخدم العنوان لتصريح المحتوى.
+    useEffect(() => {
+        const onHashChange = () => {
+            const next = readHashPath();
+            if (next) setPath(next);
+        };
+        window.addEventListener('hashchange', onHashChange);
+        return () => window.removeEventListener('hashchange', onHashChange);
+    }, []);
     const navigate = useCallback((to: string) => {
         setPath(to);
         track('page_view', { page_path: to });
