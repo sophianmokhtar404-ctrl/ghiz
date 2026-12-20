@@ -1,5 +1,7 @@
 import React from 'react';
 import { APP_NAME, APP_VERSION_LABEL } from './config';
+import { QUESTIONS } from './data/questions';
+import { ar } from './lib/format';
 import { QuizProvider } from './quiz/QuizProvider';
 import { AchievementsScreen } from './screens/Achievements';
 import { CategoriesScreen } from './screens/Categories';
@@ -74,7 +76,7 @@ export function App({ initialPath }: { initialPath?: string }) {
                     <CurrentScreen />
                 </div>
                 <Closing>
-                    {APP_NAME}، {APP_VERSION_LABEL}. المشاركة مجانية تمامًا ومفيش أي دفع من اللاعب. جايزة الشهر بيدفعها محمد من جيبه حسب شروط المسابقة. الأسئلة المعروضة 179 سؤالًا مراجَعة ومنشورة.
+                    {APP_NAME}، {APP_VERSION_LABEL}. المشاركة مجانية تمامًا ومفيش أي دفع من اللاعب. جايزة الشهر بيدفعها محمد من جيبه حسب شروط المسابقة. الأسئلة المعروضة {ar(QUESTIONS.length)} سؤالًا مراجَعة ومنشورة.
                 </Closing>
             </AppShell>
         </RouterProvider>
