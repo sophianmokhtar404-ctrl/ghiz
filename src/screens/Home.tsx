@@ -42,6 +42,9 @@ export function HomeScreen() {
             <span className="gh-card__count">{ar(COMPETITION.dailyQuestions)} أسئلة كل يوم · باقي {ar(daysLeftInMonth())} يوم</span>
         </Link>
 
+        <p className="gh-free">اللعب مجاني بالكامل، ومفيش رسوم دخول ولا مشاركة مدفوعة.</p>
+        <a className="gh-announce" href="./announce.html">إعلان الإطلاق — كل التفاصيل</a>
+
         <section className="gh-modes" aria-label="أوضاع اللعب">
             {MODES.map((mode, index) => {
                 const ready = availableCount(mode.id);

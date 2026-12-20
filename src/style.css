@@ -225,6 +225,27 @@ body { background: var(--ds-page); }
 .gh-section__title { margin: 0 0 4px; font-size: 20px; font-weight: 700; color: var(--gh-cream); }
 .gh-section__sub { margin: 0 0 12px; font-size: 13px; color: var(--gh-cream-2); line-height: 1.7; }
 .gh-note { margin: 10px 0 0; font-size: 12px; line-height: 1.8; color: var(--gh-cream-3); }
+.gh-announce {
+    display: block;
+    margin: 8px 0 0;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: center;
+    color: var(--gh-gold);
+    text-decoration: none;
+}
+.gh-free {
+    margin: 10px 0 0;
+    padding: 9px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.7;
+    text-align: center;
+    color: var(--gh-cream);
+    background: rgba(53, 198, 184, 0.14);
+    border: 1px solid rgba(53, 198, 184, 0.38);
+    border-radius: 12px;
+}
 .gh-note--status { padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, 0.08); }
 
 /* الأزرار */
