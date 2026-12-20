@@ -76,7 +76,7 @@ export function App({ initialPath }: { initialPath?: string }) {
                     <CurrentScreen />
                 </div>
                 <Closing>
-                    {APP_NAME}، {APP_VERSION_LABEL}. المشاركة مجانية تمامًا ومفيش أي دفع من اللاعب. جايزة الشهر بيدفعها محمد من جيبه حسب شروط المسابقة. الأسئلة المعروضة {ar(QUESTIONS.length)} سؤالًا مراجَعة ومنشورة.
+                    {APP_NAME}، {APP_VERSION_LABEL}. المشاركة مجانية تمامًا ومفيش أي دفع من اللاعب. جايزة الشهر بيدفعها محمد من جيبه حسب شروط المسابقة. عدد الأسئلة المعروضة {ar(QUESTIONS.length)} سؤالًا، كلها مراجَعة ومنشورة.
                 </Closing>
             </AppShell>
         </RouterProvider>

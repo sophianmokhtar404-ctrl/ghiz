@@ -3,7 +3,7 @@ import { AppLink as Link } from '../ui/router';
 import { COMPETITION, secondsForDifficulty } from '../competition/config';
 import { buildDailyQuestions, pointsFor } from '../competition/daily';
 import { bannerText, phaseFor } from '../competition/phase';
-import { submitAttempt, claimBonus } from '../competition/api';
+import { submitAttempt } from '../competition/api';
 import { markPlayed, playedTodayLocally, useIdentity } from '../competition/store';
 import { getRoomCode } from '../competition/rooms';
 import { isCorrect, answerIndex } from '../data/questions';
@@ -25,7 +25,6 @@ export function DailyScreen({ sandbox = false }: { sandbox?: boolean } = {}) {
     const [resolved, setResolved] = useState<null | boolean>(null);
     const [secondsLeft, setSecondsLeft] = useState(10);
     const [submitState, setSubmitState] = useState<'idle' | 'sending' | 'ok' | 'duplicate' | 'error'>('idle');
-    const [bonusState, setBonusState] = useState<'idle' | 'sending' | 'ok' | 'error'>('idle');
     const totals = useRef({ points: 0, ms: 0 });
     const timedOut = useRef(false);
     const log = useRef<{ level: string; seconds: number; usedMs: number; correct: boolean }[]>([]);
@@ -121,17 +120,6 @@ export function DailyScreen({ sandbox = false }: { sandbox?: boolean } = {}) {
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [resolved]);
 
-    const claimSubscribeBonus = async () => {
-        if (!identity) return;
-        setBonusState('sending');
-        try {
-            await claimBonus({ identity, dateKey: dayKey });
-            setBonusState('ok');
-            track('subscribe_bonus', {});
-        } catch {
-            setBonusState('error');
-        }
-    };
 
     if (!identity) {
         return <div className="gh-screen">
@@ -194,13 +182,9 @@ export function DailyScreen({ sandbox = false }: { sandbox?: boolean } = {}) {
             </p>
 
             <div className="gh-card">
-                <span className="gh-card__title">اشترك في القناة وخد {ar(COMPETITION.subscribeBonus)} نقطة</span>
-                <span className="gh-card__blurb">اشترك في يوميات مصر على يوتيوب، وابعت سكرين شوت للاشتراك، والنقط بتتضاف.</span>
+                <span className="gh-card__title">تابع يوميات مصر على يوتيوب</span>
+                <span className="gh-card__blurb">الاشتراك مش شرط للعب ولا للدخول في الترتيب، ومفيش نقط بتتضاف عليه.</span>
                 <a className="gh-btn gh-btn--ghost" href={COMPETITION.subscribeUrl} target="_blank" rel="noopener noreferrer" onClick={() => track('channel_click', { placement: 'daily_result', channel: 'youtube' })}>اشترك في القناة</a>
-                {bonusState === 'ok'
-                    ? <span className="gh-note">اتضافت {ar(COMPETITION.subscribeBonus)} نقطة على السيرفر. شكرًا!</span>
-                    : <button type="button" className="gh-btn gh-btn--gold" disabled={bonusState === 'sending'} onClick={() => void claimSubscribeBonus()}>بعت السكرين شوت، ضيف النقط</button>}
-                {bonusState === 'error' && <span className="gh-note gh-note--error">المكافأة اتاخدت قبل كده الشهر ده، أو السيرفر مش متاح.</span>}
             </div>
 
             <div className="gh-actions">
