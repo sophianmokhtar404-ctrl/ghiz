@@ -1,0 +1,656 @@
+{
+ "generated": "2026-12-20",
+ "total": 91,
+ "channel_published": [
+  "AIG55Akl6yg — كام كوكب في المجموعة الشمسية (١٦/١٢)",
+  "PKhXfrhge-U — برومو المسابقة (١٧/١٢)",
+  "Z3BNmI3SJzM — شيء إذا نطقته كسرته (١٧/١٢)",
+  "xVm8uM7BnoU — شيء إذا نطقته كسرته، نسخة بصوت (١٧/١٢)",
+  "W_rjSTQBIIw — إيه اللي بيغسل وشه بلسانه (١٩/١٢)"
+ ],
+ "channel_private_used": [
+  "EPkvD40CtSM",
+  "MfYv_wwHiF4",
+  "i8hWpomSUVY",
+  "riErwJv-50M"
+ ],
+ "questions": [
+  {
+   "id": "sh-36",
+   "category": "riddles",
+   "prompt": "شيء إذا نطقته كسرته، فما هو؟",
+   "status": "منشور على القناة",
+   "channel_ref": "Z3BNmI3SJzM + xVm8uM7BnoU (نسخة بصوت)"
+  },
+  {
+   "id": "sh-42",
+   "category": "riddles",
+   "prompt": "إيه اللي بيعدي من الفراغ أسرع من أي حاجة؟",
+   "status": "متاح",
+   "channel_ref": null
+  },
+  {
+   "id": "sh-44",
+   "category": "riddles",
+   "prompt": "إيه اللي بيرد عليك بنفس كلامك في نفس اللحظة وما بيفهمش حاجة؟",
+   "status": "متاح",
+   "channel_ref": null
+  },
+  {
+   "id": "sh-51",
+   "category": "riddles",
+   "prompt": "إيه اللي بيدخل المية وما بيتبلش، ولو خرج منها بيموت؟",
+   "status": "متاح",
+   "channel_ref": null
+  },
+  {
+   "id": "sh-52",
+   "category": "riddles",
+   "prompt": "بيبان في السما بالليل وبيختفي في النهار، ومحدش وصله بجد.",
+   "status": "متاح",
+   "channel_ref": null
+  },
+  {
+   "id": "sh-53",
+   "category": "riddles",
+   "prompt": "كل ما تمشي ناحيته يبعد، وكل ما تبعد عنه يفضل زي ما هو.",
+   "status": "متاح",
+   "channel_ref": null
+  },
+  {
+   "id": "sh-55",
+   "category": "riddles",
+   "prompt": "بيتبني في سنين، وبيتهد في ثانية، ومحدش بيقدر يشتريه بالفلوس.",
+   "status": "متاح",
+   "channel_ref": null
+  },
+  {
+   "id": "sh-56",
+   "category": "riddles",
+   "prompt": "إيه اللي بيبان في آخر «الدنيا» وأول «الآخرة»؟",
+   "status": "اتبعت للرندر (دفعة ٢)",
+   "channel_ref": null
+  },
+  {
+   "id": "sh-57",
+   "category": "riddles",
+   "prompt": "بيعدي من غير ما يلمس حاجة، وبيغيّر كل حاجة، ومحدش بيقدر يوقفه.",
+   "status": "متاح",
+   "channel_ref": null
+  },
+  {
+   "id": "sh-58",
+   "category": "riddles",
+   "prompt": "بيغطي الدنيا كلها وما بياخدش مساحة، ولو دخلت فيه مش هتشوف حاجة.",
+   "status": "متاح",
+   "channel_ref": null
+  },
+  {
+   "id": "sh-59",
+   "category": "riddles",
+   "prompt": "بيشرب طول عمره وما بيتشبعش، ولو غرقت فيه متّ.",
+   "status": "اتبعت للرندر (دفعة ٣)",
+   "channel_ref": null
+  },
+  {
+   "id": "sh-60",
+   "category": "riddles",
+   "prompt": "بيوجعك من غير جرح، وبيخف من غير دوا، ولو حد سمعه بيروح.",
+   "status": "منشور على القناة",
+   "channel_ref": "ضمن شورت ١٩/١٢ «الزعل» (غير مؤكد)"
+  },
+  {
+   "id": "sh-61",
+   "category": "puzzles",
+   "prompt": "٥ ماكينات بيعملوا ٥ قطع في ٥ دقايق. ١٠٠ ماكينة بيعملوا ١٠٠ قطعة في كام دقيقة؟",
+   "status": "اتبعت للرندر (دفعة ١)",
+   "channel_ref": null
+  },
+  {
+   "id": "sh-62",
+   "category": "trivia",
+   "prompt": "المحيط الهادئ بيغطي كام في المية من إجمالي مساحة الكرة الأرضية؟",
+   "status": "متاح",
+   "channel_ref": null
+  },
+  {
+   "id": "sh-63",
+   "category": "dialect",
+   "prompt": "لما بنقول «أبيه» في اللهجة المصرية، بنقصد مين؟",
+   "status": "اتبعت للرندر (دفعة ٢)",
+   "channel_ref": null
+  },
+  {
+   "id": "sh-64",
+   "category": "sport",
+   "prompt": "منتخب مصر كسب كأس الأمم الإفريقية كام مرة؟",
+   "status": "اتبعت للرندر (دفعة ١)",
+   "channel_ref": null
+  },
+  {
+   "id": "sh-65",
+   "category": "proverbs",
+   "prompt": "المثل المصري «اللي اختشوا ماتوا» معناه إيه؟",
+   "status": "اتبعت للرندر (دفعة ٢)",
+   "channel_ref": null
+  },
+  {
+   "id": "sh-66",
+   "category": "science",
+   "prompt": "كتلة الشمس تعادل كام ضعف كتلة الأرض؟",
+   "status": "اتبعت للرندر (دفعة ١)",
+   "channel_ref": null
+  },
+  {
+   "id": "sh-67",
+   "category": "science",
+   "prompt": "المية لما تتجمد بيكبر حجمها ولا بيصغر؟",
+   "status": "اتبعت للرندر (دفعة ٣)",
+   "channel_ref": null
+  },
+  {
+   "id": "sh-68",
+   "category": "science",
+   "prompt": "ارتفاع الهرم الأكبر النهارده كام متر تقريبًا؟",
+   "status": "متاح",
+   "channel_ref": null
+  },
+  {
+   "id": "sh-69",
+   "category": "science",
+   "prompt": "الشمس بتمثّل كام في المية من كتلة المجموعة الشمسية كلها؟",
+   "status": "متاح",
+   "channel_ref": null
+  },
+  {
+   "id": "sh-70",
+   "category": "geography",
+   "prompt": "إيه أكبر صحراء في العالم؟",
+   "status": "اتبعت للرندر (دفعة ١)",
+   "channel_ref": null
+  },
+  {
+   "id": "sh-71",
+   "category": "science",
+   "prompt": "القمر بيطلّع نور من نفسه؟",
+   "status": "اتبعت للرندر (دفعة ٢)",
+   "channel_ref": null
+  },
+  {
+   "id": "sh-72",
+   "category": "geography",
+   "prompt": "نهر النيل بيصب في أنهي بحر؟",
+   "status": "اتبعت للرندر (دفعة ٢)",
+   "channel_ref": null
+  },
+  {
+   "id": "sh-73",
+   "category": "science",
+   "prompt": "البحر الأحمر أقصى عمق فيه كام متر؟",
+   "status": "متاح",
+   "channel_ref": null
+  },
+  {
+   "id": "sh-74",
+   "category": "geography",
+   "prompt": "جبل إفرست موجود على حدود أنهي دولتين؟",
+   "status": "متاح",
+   "channel_ref": null
+  },
+  {
+   "id": "sh-75",
+   "category": "science",
+   "prompt": "حوض نهر النيل بيغطي كام دولة؟",
+   "status": "اتبعت للرندر (دفعة ٣)",
+   "channel_ref": null
+  },
+  {
+   "id": "sh-76",
+   "category": "science",
+   "prompt": "المحيط الهادئ بيمثل كام في المية من إجمالي مساحة البحار؟",
+   "status": "متاح",
+   "channel_ref": null
+  },
+  {
+   "id": "sh-77",
+   "category": "science",
+   "prompt": "قطر القمر بيساوي كام من قطر الأرض؟",
+   "status": "متاح",
+   "channel_ref": null
+  },
+  {
+   "id": "sh-78",
+   "category": "geography",
+   "prompt": "مساحة الصحراء الكبرى بتفوق كام مليون كيلومتر مربع؟",
+   "status": "متاح",
+   "channel_ref": null
+  },
+  {
+   "id": "sh-79",
+   "category": "science",
+   "prompt": "شمسنا نجم في أنهي مجرة؟",
+   "status": "متاح",
+   "channel_ref": null
+  },
+  {
+   "id": "sh-80",
+   "category": "arts",
+   "prompt": "إيه أول فيلم مصري ناطق؟",
+   "status": "اتبعت للرندر (دفعة ١)",
+   "channel_ref": null
+  },
+  {
+   "id": "sh-81",
+   "category": "arts",
+   "prompt": "مين أخرج فيلم «باب الحديد»؟",
+   "status": "متاح",
+   "channel_ref": null
+  },
+  {
+   "id": "sh-82",
+   "category": "arts",
+   "prompt": "إيه أول فيلم عربي وإفريقي اطرح للتأهل لجائزة الأوسكار؟",
+   "status": "متاح",
+   "channel_ref": null
+  },
+  {
+   "id": "sh-83",
+   "category": "arts",
+   "prompt": "مهرجان كان السينمائي اتأسس سنة كام؟",
+   "status": "متاح",
+   "channel_ref": null
+  },
+  {
+   "id": "sh-84",
+   "category": "arts",
+   "prompt": "أهم جائزة في مهرجان كان اسمها إيه؟",
+   "status": "اتبعت للرندر (دفعة ٢)",
+   "channel_ref": null
+  },
+  {
+   "id": "sh-85",
+   "category": "arts",
+   "prompt": "السينما المصرية بتتسمى إيه؟",
+   "status": "اتبعت للرندر (دفعة ٣)",
+   "channel_ref": null
+  },
+  {
+   "id": "sh-86",
+   "category": "arts",
+   "prompt": "مين أول واحد أدار مهرجان القاهرة السينمائي؟",
+   "status": "متاح",
+   "channel_ref": null
+  },
+  {
+   "id": "sh-87",
+   "category": "arts",
+   "prompt": "نجيب الريحاني اتولد في أنهي حي؟",
+   "status": "متاح",
+   "channel_ref": null
+  },
+  {
+   "id": "sh-88",
+   "category": "arts",
+   "prompt": "إسماعيل ياسين اتولد في أنهي مدينة؟",
+   "status": "متاح",
+   "channel_ref": null
+  },
+  {
+   "id": "sh-89",
+   "category": "arts",
+   "prompt": "شادي عبد السلام كان تلميذ للمعماري مين؟",
+   "status": "متاح",
+   "channel_ref": null
+  },
+  {
+   "id": "sh-90",
+   "category": "arts",
+   "prompt": "أول حفل لجوائز الأوسكار كان سنة كام؟",
+   "status": "متاح",
+   "channel_ref": null
+  },
+  {
+   "id": "sh-91",
+   "category": "arts",
+   "prompt": "تمثال الأوسكار اتصمم على رسم مين؟",
+   "status": "متاح",
+   "channel_ref": null
+  },
+  {
+   "id": "sh-92",
+   "category": "history",
+   "prompt": "قناة السويس اتقفلت بعد حرب 1967 لمدة قد إيه؟",
+   "status": "اتبعت للرندر (دفعة ١)",
+   "channel_ref": null
+  },
+  {
+   "id": "sh-93",
+   "category": "history",
+   "prompt": "مين أعاد افتتاح قناة السويس للملاحة سنة 1975؟",
+   "status": "متاح",
+   "channel_ref": null
+  },
+  {
+   "id": "sh-94",
+   "category": "history",
+   "prompt": "بناء السد العالي بدأ في سنة كام؟",
+   "status": "اتبعت للرندر (دفعة ٣)",
+   "channel_ref": null
+  },
+  {
+   "id": "sh-95",
+   "category": "history",
+   "prompt": "مين أول واحد اقترح فكرة سد ضخم على النيل في أسوان؟",
+   "status": "متاح",
+   "channel_ref": null
+  },
+  {
+   "id": "sh-96",
+   "category": "history",
+   "prompt": "الهرم الأكبر اتبنى كمقبرة لفرعون اسمه إيه؟",
+   "status": "اتبعت للرندر (دفعة ٢)",
+   "channel_ref": null
+  },
+  {
+   "id": "sh-97",
+   "category": "history",
+   "prompt": "بناء الهرم الأكبر استمر حوالي كام سنة؟",
+   "status": "متاح",
+   "channel_ref": null
+  },
+  {
+   "id": "sh-98",
+   "category": "history",
+   "prompt": "أول نسخة لكأس الأمم الإفريقية أقيمت في أنهي مدينة؟",
+   "status": "متاح",
+   "channel_ref": null
+  },
+  {
+   "id": "sh-99",
+   "category": "history",
+   "prompt": "الاتحاد المصري لكرة القدم اتأسس في سنة كام؟",
+   "status": "متاح",
+   "channel_ref": null
+  },
+  {
+   "id": "sh-100",
+   "category": "history",
+   "prompt": "منتخب مصر لعب أول مباراة رسمية سنة 1920 ضد مين؟",
+   "status": "متاح",
+   "channel_ref": null
+  },
+  {
+   "id": "sh-101",
+   "category": "history",
+   "prompt": "أول رحلة وصلت لقمة جبل إفرست كانت سنة كام؟",
+   "status": "متاح",
+   "channel_ref": null
+  },
+  {
+   "id": "sh-102",
+   "category": "sport",
+   "prompt": "النادي الأهلي كسب الدوري المصري الممتاز كام مرة؟",
+   "status": "متاح",
+   "channel_ref": null
+  },
+  {
+   "id": "sh-103",
+   "category": "sport",
+   "prompt": "الزمالك كسب كأس مصر كام مرة؟",
+   "status": "متاح",
+   "channel_ref": null
+  },
+  {
+   "id": "sh-104",
+   "category": "sport",
+   "prompt": "النادي الأهلي اتأسس في سنة كام؟",
+   "status": "متاح",
+   "channel_ref": null
+  },
+  {
+   "id": "sh-105",
+   "category": "sport",
+   "prompt": "سعة ستاد القاهرة الدولي كام متفرج؟",
+   "status": "اتبعت للرندر (دفعة ٣)",
+   "channel_ref": null
+  },
+  {
+   "id": "sh-106",
+   "category": "sport",
+   "prompt": "كأس العالم 2022 كانت النسخة رقم كام؟",
+   "status": "متاح",
+   "channel_ref": null
+  },
+  {
+   "id": "sh-107",
+   "category": "sport",
+   "prompt": "مين كان حامل لقب كأس العالم قبل نسخة 2022؟",
+   "status": "متاح",
+   "channel_ref": null
+  },
+  {
+   "id": "sh-108",
+   "category": "sport",
+   "prompt": "محمد أبو تريكة كسب جائزة الكاف لأفضل لاعب داخل القارة كام مرة؟",
+   "status": "متاح",
+   "channel_ref": null
+  },
+  {
+   "id": "sh-109",
+   "category": "sport",
+   "prompt": "أبو تريكة هو الهداف التاريخي لدوري أبطال إفريقيا بكام هدف؟",
+   "status": "متاح",
+   "channel_ref": null
+  },
+  {
+   "id": "sh-110",
+   "category": "sport",
+   "prompt": "ميسي كسب كام لقب جماعي في مسيرته؟",
+   "status": "متاح",
+   "channel_ref": null
+  },
+  {
+   "id": "sh-111",
+   "category": "sport",
+   "prompt": "في كرة القدم، الاستراحة بين الشوطين مدتها كام دقيقة؟",
+   "status": "متاح",
+   "channel_ref": null
+  },
+  {
+   "id": "sh-112",
+   "category": "sport",
+   "prompt": "في كرة القدم، المباراة مش بتستمر لو فريق بقى عدد لاعبيه أقل من كام؟",
+   "status": "متاح",
+   "channel_ref": null
+  },
+  {
+   "id": "sh-113",
+   "category": "sport",
+   "prompt": "أول دورة أولمبية صيفية حديثة اتلعبت في أنهي مدينة؟",
+   "status": "متاح",
+   "channel_ref": null
+  },
+  {
+   "id": "sh-114",
+   "category": "sport",
+   "prompt": "المسافة الرسمية لسباق الماراثون كام كيلومتر؟",
+   "status": "متاح",
+   "channel_ref": null
+  },
+  {
+   "id": "sh-115",
+   "category": "puzzles",
+   "prompt": "الساعة 3 بالظبط، الزاوية بين العقارب كام درجة؟",
+   "status": "اتبعت للرندر (دفعة ٢)",
+   "channel_ref": null
+  },
+  {
+   "id": "sh-116",
+   "category": "puzzles",
+   "prompt": "حوض بيتعبى من صنبور في 6 ساعات، وفيه ماسورة بتفضيه في 9 ساعات. لو فتحت الاتنين وهو فاضي، هيتعبى في كام ساعة؟",
+   "status": "متاح",
+   "channel_ref": null
+  },
+  {
+   "id": "sh-117",
+   "category": "puzzles",
+   "prompt": "في مجموعة 6 أشخاص، كل واحد صافح التاني مرة واحدة. عدد المصافحات كام؟",
+   "status": "متاح",
+   "channel_ref": null
+  },
+  {
+   "id": "sh-118",
+   "category": "puzzles",
+   "prompt": "قطعة بخصم 20% وبعدين خصم 10% كمان على السعر بعد الخصم. إجمالي الخصم كام؟",
+   "status": "متاح",
+   "channel_ref": null
+  },
+  {
+   "id": "sh-119",
+   "category": "puzzles",
+   "prompt": "عدد مكوّن من 3 أرقام، أوله 5 وآخره 3، ومجموع أرقامه 13. العدد كام؟",
+   "status": "متاح",
+   "channel_ref": null
+  },
+  {
+   "id": "sh-120",
+   "category": "puzzles",
+   "prompt": "كام عدد فردي في الأعداد من 1 لـ100؟",
+   "status": "اتبعت للرندر (دفعة ٣)",
+   "channel_ref": null
+  },
+  {
+   "id": "sh-121",
+   "category": "puzzles",
+   "prompt": "1 يناير 2027 بيوافق يوم إيه في الأسبوع؟",
+   "status": "متاح",
+   "channel_ref": null
+  },
+  {
+   "id": "sh-122",
+   "category": "geography",
+   "prompt": "طول مدينة الإسكندرية بيوصل لحوالي كام كيلومتر؟",
+   "status": "متاح",
+   "channel_ref": null
+  },
+  {
+   "id": "sh-123",
+   "category": "geography",
+   "prompt": "ميناء الإسكندرية بيمر بيه كام في المية من الواردات والصادرات المصرية؟",
+   "status": "متاح",
+   "channel_ref": null
+  },
+  {
+   "id": "sh-124",
+   "category": "geography",
+   "prompt": "مكتبة الإسكندرية الجديدة فيها أكتر من كام مليون كتاب؟",
+   "status": "متاح",
+   "channel_ref": null
+  },
+  {
+   "id": "sh-125",
+   "category": "geography",
+   "prompt": "مدينة الأقصر كانت اسمها إيه زمان؟",
+   "status": "اتبعت للرندر (دفعة ٣)",
+   "channel_ref": null
+  },
+  {
+   "id": "sh-126",
+   "category": "geography",
+   "prompt": "مساحة مدينة الأقصر حوالي كام كيلومتر مربع؟",
+   "status": "متاح",
+   "channel_ref": null
+  },
+  {
+   "id": "sh-127",
+   "category": "geography",
+   "prompt": "اسم أسوان القديم «سونو» معناه إيه؟",
+   "status": "متاح",
+   "channel_ref": null
+  },
+  {
+   "id": "sh-128",
+   "category": "geography",
+   "prompt": "وادي النيل والدلتا بيمثّلوا كام من مساحة مصر؟",
+   "status": "متاح",
+   "channel_ref": null
+  },
+  {
+   "id": "sh-129",
+   "category": "geography",
+   "prompt": "إيه أكبر مدينة عربية من حيث تعداد السكان والمساحة؟",
+   "status": "متاح",
+   "channel_ref": null
+  },
+  {
+   "id": "sh-130",
+   "category": "science",
+   "prompt": "القمر هو خامس أكبر قمر طبيعي في إيه؟",
+   "status": "متاح",
+   "channel_ref": null
+  },
+  {
+   "id": "sh-131",
+   "category": "science",
+   "prompt": "نهر النيل الأزرق بيوفّر كام في المية من مية النيل؟",
+   "status": "متاح",
+   "channel_ref": null
+  },
+  {
+   "id": "sh-132",
+   "category": "science",
+   "prompt": "كام طبقة من أحجار الهرم الأكبر باقية لحد النهارده؟",
+   "status": "متاح",
+   "channel_ref": null
+  },
+  {
+   "id": "sh-133",
+   "category": "science",
+   "prompt": "الصحراء الكبرى بتتغير بين صحراء وسافانا في دورة مدتها كام سنة؟",
+   "status": "متاح",
+   "channel_ref": null
+  },
+  {
+   "id": "sh-134",
+   "category": "history",
+   "prompt": "الولايات المتحدة استضافت الألعاب الأولمبية الصيفية كام مرة؟",
+   "status": "متاح",
+   "channel_ref": null
+  },
+  {
+   "id": "sh-135",
+   "category": "history",
+   "prompt": "ماراثون السيدات دخل الألعاب الأولمبية في سنة كام؟",
+   "status": "متاح",
+   "channel_ref": null
+  },
+  {
+   "id": "sh-136",
+   "category": "cinema",
+   "prompt": "الفنان عمر الشريف اتولد في سنة كام؟",
+   "status": "اتبعت للرندر (دفعة ١)",
+   "channel_ref": null
+  },
+  {
+   "id": "sh-137",
+   "category": "cinema",
+   "prompt": "المخرج يوسف شاهين اتوفى في أنهي مدينة؟",
+   "status": "اتبعت للرندر (دفعة ٢)",
+   "channel_ref": null
+  },
+  {
+   "id": "sh-138",
+   "category": "cinema",
+   "prompt": "عادل إمام درس في الجامعة كلية إيه؟",
+   "status": "اتبعت للرندر (دفعة ٣)",
+   "channel_ref": null
+  },
+  {
+   "id": "sh-139",
+   "category": "proverbs",
+   "prompt": "المثل المصري «حاميها حراميها» معناه إيه؟",
+   "status": "اتبعت للرندر (دفعة ٣)",
+   "channel_ref": null
+  }
+ ]
+}
