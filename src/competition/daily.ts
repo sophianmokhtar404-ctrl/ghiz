@@ -60,21 +60,58 @@ function spreadPick(pool: Question[], count: number, random: () => number): Ques
     return picked;
 }
 
+const LEVEL_ORDER = ['سهل', 'متوسط', 'فوق المتوسط', 'صعب', 'صعب جدًا'];
+
+// رقم اليوم داخل الشهر (0 لأول يوم).
+function dayIndex(dateKey: string): number {
+    return Math.max(0, Number(dateKey.slice(8, 10)) - 1);
+}
+
+// ترتيب ثابت لكل شهر: خلط بذرة ثابتة، وبعد كده توزيع على مستويات الصعوبة بالتناوب
+// عشان أي 5 أسئلة ورا بعض يبقوا متنوعين في الصعوبة.
+function orderedByLevel(pool: Question[], seed: string): Question[] {
+    const random = mulberry32(seedFrom(seed));
+    const byLevel = LEVEL_ORDER.map((level) => shuffleWith(pool.filter((question) => question.difficulty === level), random));
+    const out: Question[] = [];
+    let index = 0;
+    while (out.length < pool.length) {
+        for (const bucket of byLevel) {
+            if (index < bucket.length) out.push(bucket[index]);
+        }
+        index += 1;
+    }
+    return out;
+}
+
+// شريحة من الترتيب الشهري: مفيش سؤال بيتكرر في نفس الشهر
+// إلا لو المخزون خلص (ساعتها بيلف من الأول).
+function sliceNoRepeat(pool: Question[], start: number, count: number): Question[] {
+    if (!pool.length) return [];
+    const out: Question[] = [];
+    for (let i = 0; i < count; i += 1) out.push(pool[(start + i) % pool.length]);
+    return out;
+}
+
 export function buildDailyQuestions(dateKey: string = todayKey(), categoryId: CategoryId | 'mixed' = 'mixed'): Question[] {
     const random = mulberry32(seedFrom(`ghiz-daily:${dateKey}:${categoryId}`));
+    const month = dateKey.slice(0, 7);
+    const day = dayIndex(dateKey);
     let picked: Question[] = [];
 
     if (categoryId === 'mixed') {
         for (const slot of DAILY_MIX) {
             const pool = QUESTIONS.filter((question) => question.difficulty === slot.level);
-            picked.push(...shuffleWith(pool, random).slice(0, slot.count));
+            const ordered = orderedByLevel(pool, `ghiz-mix:${month}:${slot.level}`);
+            picked.push(...sliceNoRepeat(ordered, day * slot.count, slot.count));
         }
     } else {
         const inCategory = QUESTIONS.filter((question) => question.category === categoryId);
         const others = QUESTIONS.filter((question) => question.category !== categoryId);
+        const catOrder = orderedByLevel(inCategory, `ghiz-cat:${month}:${categoryId}`);
+        const otherOrder = orderedByLevel(others, `ghiz-others:${month}:${categoryId}`);
         picked = [
-            ...spreadPick(inCategory, 5, random),
-            ...shuffleWith(others, random).slice(0, 5),
+            ...sliceNoRepeat(catOrder, day * 5, 5),
+            ...sliceNoRepeat(otherOrder, day * 5, 5),
         ];
     }
 
