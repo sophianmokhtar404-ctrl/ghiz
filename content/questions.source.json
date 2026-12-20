@@ -4458,10 +4458,12 @@
     "url": "https://ar.wikipedia.org/wiki/المريخ"
    },
    "difficulty": "فوق المتوسط",
-   "review": "قيد المراجعة",
+   "review": "منشور",
    "verifiedAt": "2026-12-17",
    "verifiedBy": "كتابة بمصدر موثّق مرفق — بانتظار مراجعة بشرية",
-   "used_in": "app"
+   "used_in": "app",
+   "reviewedAt": "2026-12-20",
+   "reviewedBy": "مراجعة بشرية يدوية: المصدر بيدعم الإجابة + مفيش خيار تاني صح"
   },
   {
    "id": "tr-31",
@@ -4508,10 +4510,12 @@
     "url": "https://ar.wikipedia.org/wiki/هيدروجين"
    },
    "difficulty": "فوق المتوسط",
-   "review": "قيد المراجعة",
+   "review": "منشور",
    "verifiedAt": "2026-12-17",
    "verifiedBy": "كتابة بمصدر موثّق مرفق — بانتظار مراجعة بشرية",
-   "used_in": "app"
+   "used_in": "app",
+   "reviewedAt": "2026-12-20",
+   "reviewedBy": "مراجعة بشرية يدوية: المصدر بيدعم الإجابة + مفيش خيار تاني صح"
   },
   {
    "id": "tr-34",
@@ -4883,10 +4887,12 @@
     "url": "https://ar.wikipedia.org/wiki/الطوق_والإسورة_(فلم)"
    },
    "difficulty": "فوق المتوسط",
-   "review": "قيد المراجعة",
+   "review": "منشور",
    "verifiedAt": "2026-12-17",
    "verifiedBy": "كتابة بمصدر موثّق مرفق — بانتظار مراجعة بشرية",
-   "used_in": "app"
+   "used_in": "app",
+   "reviewedAt": "2026-12-20",
+   "reviewedBy": "مراجعة بشرية يدوية: المصدر بيدعم الإجابة + مفيش خيار تاني صح"
   },
   {
    "id": "cn-48",
@@ -5258,10 +5264,12 @@
     "url": "https://ar.wikipedia.org/wiki/الاختيار_(مسلسل)"
    },
    "difficulty": "فوق المتوسط",
-   "review": "قيد المراجعة",
+   "review": "منشور",
    "verifiedAt": "2026-12-17",
    "verifiedBy": "كتابة بمصدر موثّق مرفق — بانتظار مراجعة بشرية",
-   "used_in": "app"
+   "used_in": "app",
+   "reviewedAt": "2026-12-20",
+   "reviewedBy": "مراجعة بشرية يدوية: المصدر بيدعم الإجابة + مفيش خيار تاني صح"
   },
   {
    "id": "cn-53",
@@ -5333,10 +5341,12 @@
     "url": "https://ar.wikipedia.org/wiki/استهلال_(فيلم)"
    },
    "difficulty": "فوق المتوسط",
-   "review": "قيد المراجعة",
+   "review": "منشور",
    "verifiedAt": "2026-12-17",
    "verifiedBy": "كتابة بمصدر موثّق مرفق — بانتظار مراجعة بشرية",
-   "used_in": "app"
+   "used_in": "app",
+   "reviewedAt": "2026-12-20",
+   "reviewedBy": "مراجعة بشرية يدوية: المصدر بيدعم الإجابة + مفيش خيار تاني صح"
   },
   {
    "id": "cn-56",
@@ -5383,10 +5393,12 @@
     "url": "https://ar.wikipedia.org/wiki/الحفيد_(فيلم)"
    },
    "difficulty": "فوق المتوسط",
-   "review": "قيد المراجعة",
+   "review": "منشور",
    "verifiedAt": "2026-12-17",
    "verifiedBy": "كتابة بمصدر موثّق مرفق — بانتظار مراجعة بشرية",
-   "used_in": "app"
+   "used_in": "app",
+   "reviewedAt": "2026-12-20",
+   "reviewedBy": "مراجعة بشرية يدوية: المصدر بيدعم الإجابة + مفيش خيار تاني صح"
   },
   {
    "id": "cn-58",
@@ -5833,10 +5845,12 @@
     "url": "https://ar.wikipedia.org/wiki/متتالية_فيبوناتشي"
    },
    "difficulty": "فوق المتوسط",
-   "review": "قيد المراجعة",
+   "review": "منشور",
    "verifiedAt": "2026-12-17",
    "verifiedBy": "كتابة بمصدر موثّق مرفق — بانتظار مراجعة بشرية",
-   "used_in": "app"
+   "used_in": "app",
+   "reviewedAt": "2026-12-20",
+   "reviewedBy": "مراجعة بشرية يدوية: المصدر بيدعم الإجابة + مفيش خيار تاني صح"
   },
   {
    "id": "pz-27",
@@ -5858,10 +5872,12 @@
     "url": "https://ar.wikipedia.org/wiki/معادلة_خطية"
    },
    "difficulty": "فوق المتوسط",
-   "review": "قيد المراجعة",
+   "review": "منشور",
    "verifiedAt": "2026-12-17",
    "verifiedBy": "كتابة بمصدر موثّق مرفق — بانتظار مراجعة بشرية",
-   "used_in": "app"
+   "used_in": "app",
+   "reviewedAt": "2026-12-20",
+   "reviewedBy": "مراجعة بشرية يدوية: المصدر بيدعم الإجابة + مفيش خيار تاني صح"
   },
   {
    "id": "pz-28",
@@ -5883,10 +5899,12 @@
     "url": "https://ar.wikipedia.org/wiki/ساعة_(آلة)"
    },
    "difficulty": "فوق المتوسط",
-   "review": "قيد المراجعة",
+   "review": "منشور",
    "verifiedAt": "2026-12-17",
    "verifiedBy": "كتابة بمصدر موثّق مرفق — بانتظار مراجعة بشرية",
-   "used_in": "app"
+   "used_in": "app",
+   "reviewedAt": "2026-12-20",
+   "reviewedBy": "مراجعة بشرية يدوية: المصدر بيدعم الإجابة + مفيش خيار تاني صح"
   },
   {
    "id": "pz-29",
@@ -5908,10 +5926,12 @@
     "url": "https://ar.wikipedia.org/wiki/متتالية_حسابية"
    },
    "difficulty": "فوق المتوسط",
-   "review": "قيد المراجعة",
+   "review": "منشور",
    "verifiedAt": "2026-12-17",
    "verifiedBy": "كتابة بمصدر موثّق مرفق — بانتظار مراجعة بشرية",
-   "used_in": "app"
+   "used_in": "app",
+   "reviewedAt": "2026-12-20",
+   "reviewedBy": "مراجعة بشرية يدوية: المصدر بيدعم الإجابة + مفيش خيار تاني صح"
   },
   {
    "id": "pz-30",
@@ -5933,10 +5953,12 @@
     "url": "https://ar.wikipedia.org/wiki/تناسب_عكسي"
    },
    "difficulty": "فوق المتوسط",
-   "review": "قيد المراجعة",
+   "review": "منشور",
    "verifiedAt": "2026-12-17",
    "verifiedBy": "كتابة بمصدر موثّق مرفق — بانتظار مراجعة بشرية",
-   "used_in": "app"
+   "used_in": "app",
+   "reviewedAt": "2026-12-20",
+   "reviewedBy": "مراجعة بشرية يدوية: المصدر بيدعم الإجابة + مفيش خيار تاني صح"
   },
   {
    "id": "pz-31",
@@ -5958,10 +5980,12 @@
     "url": "https://ar.wikipedia.org/wiki/كسر_(رياضيات)"
    },
    "difficulty": "فوق المتوسط",
-   "review": "قيد المراجعة",
+   "review": "منشور",
    "verifiedAt": "2026-12-17",
    "verifiedBy": "كتابة بمصدر موثّق مرفق — بانتظار مراجعة بشرية",
-   "used_in": "app"
+   "used_in": "app",
+   "reviewedAt": "2026-12-20",
+   "reviewedBy": "مراجعة بشرية يدوية: المصدر بيدعم الإجابة + مفيش خيار تاني صح"
   },
   {
    "id": "pz-32",
@@ -6008,10 +6032,12 @@
     "url": "https://ar.wikipedia.org/wiki/أسبوع"
    },
    "difficulty": "فوق المتوسط",
-   "review": "قيد المراجعة",
+   "review": "منشور",
    "verifiedAt": "2026-12-17",
    "verifiedBy": "كتابة بمصدر موثّق مرفق — بانتظار مراجعة بشرية",
-   "used_in": "app"
+   "used_in": "app",
+   "reviewedAt": "2026-12-20",
+   "reviewedBy": "مراجعة بشرية يدوية: المصدر بيدعم الإجابة + مفيش خيار تاني صح"
   },
   {
    "id": "pz-34",
@@ -6033,10 +6059,12 @@
     "url": "https://ar.wikipedia.org/wiki/يوم"
    },
    "difficulty": "فوق المتوسط",
-   "review": "قيد المراجعة",
+   "review": "منشور",
    "verifiedAt": "2026-12-17",
    "verifiedBy": "كتابة بمصدر موثّق مرفق — بانتظار مراجعة بشرية",
-   "used_in": "app"
+   "used_in": "app",
+   "reviewedAt": "2026-12-20",
+   "reviewedBy": "مراجعة بشرية يدوية: المصدر بيدعم الإجابة + مفيش خيار تاني صح"
   },
   {
    "id": "pz-35",
@@ -6058,10 +6086,12 @@
     "url": "https://ar.wikipedia.org/wiki/ميل"
    },
    "difficulty": "فوق المتوسط",
-   "review": "قيد المراجعة",
+   "review": "منشور",
    "verifiedAt": "2026-12-17",
    "verifiedBy": "كتابة بمصدر موثّق مرفق — بانتظار مراجعة بشرية",
-   "used_in": "app"
+   "used_in": "app",
+   "reviewedAt": "2026-12-20",
+   "reviewedBy": "مراجعة بشرية يدوية: المصدر بيدعم الإجابة + مفيش خيار تاني صح"
   },
   {
    "id": "pz-36",
@@ -6083,10 +6113,12 @@
     "url": "https://ar.wikipedia.org/wiki/لتر"
    },
    "difficulty": "فوق المتوسط",
-   "review": "قيد المراجعة",
+   "review": "منشور",
    "verifiedAt": "2026-12-17",
    "verifiedBy": "كتابة بمصدر موثّق مرفق — بانتظار مراجعة بشرية",
-   "used_in": "app"
+   "used_in": "app",
+   "reviewedAt": "2026-12-20",
+   "reviewedBy": "مراجعة بشرية يدوية: المصدر بيدعم الإجابة + مفيش خيار تاني صح"
   },
   {
    "id": "pz-37",
@@ -6108,10 +6140,12 @@
     "url": "https://ar.wikipedia.org/wiki/رباعي_أضلاع"
    },
    "difficulty": "فوق المتوسط",
-   "review": "قيد المراجعة",
+   "review": "منشور",
    "verifiedAt": "2026-12-17",
    "verifiedBy": "كتابة بمصدر موثّق مرفق — بانتظار مراجعة بشرية",
-   "used_in": "app"
+   "used_in": "app",
+   "reviewedAt": "2026-12-20",
+   "reviewedBy": "مراجعة بشرية يدوية: المصدر بيدعم الإجابة + مفيش خيار تاني صح"
   },
   {
    "id": "pz-38",
@@ -6133,10 +6167,12 @@
     "url": "https://ar.wikipedia.org/wiki/مكعب"
    },
    "difficulty": "فوق المتوسط",
-   "review": "قيد المراجعة",
+   "review": "منشور",
    "verifiedAt": "2026-12-17",
    "verifiedBy": "كتابة بمصدر موثّق مرفق — بانتظار مراجعة بشرية",
-   "used_in": "app"
+   "used_in": "app",
+   "reviewedAt": "2026-12-20",
+   "reviewedBy": "مراجعة بشرية يدوية: المصدر بيدعم الإجابة + مفيش خيار تاني صح"
   },
   {
    "id": "pz-39",
@@ -6158,10 +6194,12 @@
     "url": "https://ar.wikipedia.org/wiki/%D8%B3%D8%A7%D8%B9%D8%A9_%28%D9%88%D8%AD%D8%AF%D8%A9%29"
    },
    "difficulty": "فوق المتوسط",
-   "review": "قيد المراجعة",
+   "review": "منشور",
    "verifiedAt": "2026-12-17",
    "verifiedBy": "كتابة بمصدر موثّق مرفق — بانتظار مراجعة بشرية",
-   "used_in": "app"
+   "used_in": "app",
+   "reviewedAt": "2026-12-20",
+   "reviewedBy": "مراجعة بشرية يدوية: المصدر بيدعم الإجابة + مفيش خيار تاني صح"
   },
   {
    "id": "pz-40",
@@ -6233,10 +6271,12 @@
     "url": "https://ar.wikipedia.org/wiki/نار"
    },
    "difficulty": "فوق المتوسط",
-   "review": "قيد المراجعة",
+   "review": "منشور",
    "verifiedAt": "2026-12-17",
    "verifiedBy": "كتابة بمصدر موثّق مرفق — بانتظار مراجعة بشرية",
-   "used_in": "app"
+   "used_in": "app",
+   "reviewedAt": "2026-12-20",
+   "reviewedBy": "مراجعة بشرية يدوية: المصدر بيدعم الإجابة + مفيش خيار تاني صح"
   },
   {
    "id": "rd-22",
@@ -6258,10 +6298,12 @@
     "url": "https://ar.wikipedia.org/wiki/صدى"
    },
    "difficulty": "فوق المتوسط",
-   "review": "قيد المراجعة",
+   "review": "منشور",
    "verifiedAt": "2026-12-17",
    "verifiedBy": "كتابة بمصدر موثّق مرفق — بانتظار مراجعة بشرية",
-   "used_in": "app"
+   "used_in": "app",
+   "reviewedAt": "2026-12-20",
+   "reviewedBy": "مراجعة بشرية يدوية: المصدر بيدعم الإجابة + مفيش خيار تاني صح"
   },
   {
    "id": "rd-23",
@@ -6308,10 +6350,12 @@
     "url": "https://ar.wikipedia.org/wiki/زجاجة"
    },
    "difficulty": "فوق المتوسط",
-   "review": "قيد المراجعة",
+   "review": "منشور",
    "verifiedAt": "2026-12-17",
    "verifiedBy": "كتابة بمصدر موثّق مرفق — بانتظار مراجعة بشرية",
-   "used_in": "app"
+   "used_in": "app",
+   "reviewedAt": "2026-12-20",
+   "reviewedBy": "مراجعة بشرية يدوية: المصدر بيدعم الإجابة + مفيش خيار تاني صح"
   },
   {
    "id": "rd-25",
@@ -6383,10 +6427,12 @@
     "url": "https://ar.wikipedia.org/wiki/جليد"
    },
    "difficulty": "فوق المتوسط",
-   "review": "قيد المراجعة",
+   "review": "منشور",
    "verifiedAt": "2026-12-17",
    "verifiedBy": "كتابة بمصدر موثّق مرفق — بانتظار مراجعة بشرية",
-   "used_in": "app"
+   "used_in": "app",
+   "reviewedAt": "2026-12-20",
+   "reviewedBy": "مراجعة بشرية يدوية: المصدر بيدعم الإجابة + مفيش خيار تاني صح"
   },
   {
    "id": "rd-28",
@@ -6408,10 +6454,12 @@
     "url": "https://ar.wikipedia.org/wiki/وعد"
    },
    "difficulty": "فوق المتوسط",
-   "review": "قيد المراجعة",
+   "review": "منشور",
    "verifiedAt": "2026-12-17",
    "verifiedBy": "كتابة بمصدر موثّق مرفق — بانتظار مراجعة بشرية",
-   "used_in": "app"
+   "used_in": "app",
+   "reviewedAt": "2026-12-20",
+   "reviewedBy": "مراجعة بشرية يدوية: المصدر بيدعم الإجابة + مفيش خيار تاني صح"
   },
   {
    "id": "rd-29",
