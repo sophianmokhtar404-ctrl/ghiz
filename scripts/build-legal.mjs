@@ -160,6 +160,7 @@ function page({ title, description, current, body }) {
                 <nav>
                     <a href="./how.html"${current === 'how' ? ' aria-current="page"' : ''}>طريقة اللعب</a>
                     <a href="./rules.html"${current === 'rules' ? ' aria-current="page"' : ''}>الشروط</a>
+                    <a href="./announce.html">إعلان الإطلاق</a>
                 </nav>
             </div>
 ${body}
@@ -218,14 +219,14 @@ mkdirSync(resolve(root, 'standalone/public'), { recursive: true });
 
 writeFileSync(resolve(root, 'standalone/public/rules.html'), page({
     title: `${terms.title} | جهبز`,
-    description: `${terms.prizeSentence} الجوايز من 1 يناير لـ31 مارس 2027.`,
+    description: `${terms.prizeSentence} جوائز المسابقة اليومية في يناير وفبراير 2027.`,
     current: 'rules',
     body: renderBody(terms, 'rules'),
 }));
 
 writeFileSync(resolve(root, 'standalone/public/how.html'), page({
     title: `${how.title} | جهبز`,
-    description: `${how.prizeSentence} المسابقة من 1 يناير لـ31 مارس 2027.`,
+    description: `${how.prizeSentence} جوائز المسابقة اليومية في يناير وفبراير 2027.`,
     current: 'how',
     body: renderBody(how, 'how'),
 }));
