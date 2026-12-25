@@ -1,14 +1,13 @@
 // مراحل المسابقة. التواريخ متفق عليها مع محمد (16 ديسمبر 2026):
 // ليلة 31 ديسمبر 2026: افتتاح بالنقط والليدربورد بس، من غير أي كاش.
-// 1 يناير - 28 فبراير 2027: المسابقة بفلوس، جولتين، وكل شهر بيتصفّر.
-// مارس 2027: المسابقة اليومية مستمرة من غير كاش (الجايزة اتنقلت لمسابقة رمضان).
+// 1 يناير - 31 مارس 2027: المسابقة بفلوس، 3 شهور، وكل شهر بيتصفّر (قرار محمد 25 ديسمبر 2026).
 import { COMPETITION } from './config';
 
 export type Phase = 'before' | 'opening' | 'cash' | 'after';
 
 export const OPENING_NIGHT = '2026-12-31';
 export const CASH_START = '2027-01-01';
-export const CASH_END = '2027-02-28';
+export const CASH_END = '2027-03-31';
 
 export function phaseFor(dateKey: string): Phase {
     if (dateKey < OPENING_NIGHT) return 'before';
@@ -51,14 +50,14 @@ export function bannerText(phase: Phase, dateKey: string): BannerText {
     }
     if (phase === 'after') {
         return {
-            title: 'جوائز الكاش خلصت',
-            blurb: 'جوائز الكاش خلصت في فبراير ٢٠٢٧. المسابقة اليومية مستمرة من غير كاش.',
+            title: 'المسابقة خلصت',
+            blurb: '٣ شهور يناير – مارس ٢٠٢٧ خلصوا. شكرًا لكل اللي شارك.',
             note: 'النقط والترتيب لسه ظاهرين للمراجعة',
         };
     }
     return {
         title: `جايزة الشهر ${COMPETITION.totalMonthly} جنيه`,
         blurb: `الأول ${COMPETITION.distribution[0]} · التاني ${COMPETITION.distribution[1]} · التالت ${COMPETITION.distribution[2]}`,
-        note: `جولتين: يناير وفبراير ٢٠٢٧ · المشاركة مجانية تمامًا`,
+        note: `٣ شهور: يناير – مارس ٢٠٢٧ · المشاركة مجانية تمامًا`,
     };
 }

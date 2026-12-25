@@ -37,7 +37,7 @@ export function HomeScreen() {
         <Link className="gh-card gh-card--prize" to="/daily">
             <span className="gh-card__title">مسابقة الشهر: {arNumber(COMPETITION.totalMonthly)} جنيه</span>
             <span className="gh-card__blurb">
-                الأول {arNumber(COMPETITION.distribution[0])} · التاني {arNumber(COMPETITION.distribution[1])} · التالت {arNumber(COMPETITION.distribution[2])} · يناير وفبراير ٢٠٢٧
+                الأول {arNumber(COMPETITION.distribution[0])} · التاني {arNumber(COMPETITION.distribution[1])} · التالت {arNumber(COMPETITION.distribution[2])} · {ar(COMPETITION.months)} شهور بس
             </span>
             <span className="gh-card__count">{ar(COMPETITION.dailyQuestions)} أسئلة كل يوم · باقي {ar(daysLeftInMonth())} يوم</span>
         </Link>
