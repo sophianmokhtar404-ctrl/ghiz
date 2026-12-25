@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>إزاي بتشتغل اللعبة | جهبز</title>
+        <meta name="description" content="الجائزة يقدمها محمد طنطاوي، مالك التطبيق، من ماله الخاص. اللعب مجاني بالكامل، ومفيش أي مبلغ بيتدفع للدخول أو للمشاركة. جوائز المسابقة اليومية في يناير وفبراير 2027." />
+        <meta name="theme-color" content="#0b1030" />
+        <meta property="og:type" content="article" />
+        <meta property="og:site_name" content="جهبز" />
+        <meta property="og:title" content="إزاي بتشتغل اللعبة | جهبز" />
+        <meta property="og:description" content="الجائزة يقدمها محمد طنطاوي، مالك التطبيق، من ماله الخاص. اللعب مجاني بالكامل، ومفيش أي مبلغ بيتدفع للدخول أو للمشاركة. جوائز المسابقة اليومية في يناير وفبراير 2027." />
+        <meta property="og:locale" content="ar_EG" />
+        <link rel="icon" href="./icon.svg" />
+        <link rel="apple-touch-icon" href="./icon.svg" />
+        <style>
+:root {
+    --night: #0b1030;
+    --night-2: #1b1350;
+    --gold: #f3c14b;
+    --gold-deep: #c9922a;
+    --teal: #35c6b8;
+    --cream: #f8f2e2;
+    --cream-2: rgba(248, 242, 226, 0.74);
+    --line: rgba(243, 193, 75, 0.24);
+    --surface: rgba(255, 255, 255, 0.06);
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+    margin: 0;
+    min-height: 100%;
+    padding: 0 14px 40px;
+    color: var(--cream);
+    font-family: "Segoe UI", "Tahoma", "Noto Naskh Arabic", "Arial", sans-serif;
+    line-height: 1.9;
+    background:
+        radial-gradient(130% 70% at 50% -10%, rgba(72, 45, 140, 0.92) 0%, rgba(24, 18, 68, 0.96) 48%, var(--night) 100%) fixed,
+        var(--night);
+}
+.page { max-width: 760px; margin: 0 auto; }
+.top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 18px 0 10px;
+    border-bottom: 1px solid var(--line);
+}
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--gold);
+    font-weight: 700;
+    font-size: 19px;
+    text-decoration: none;
+}
+.brand img { width: 30px; height: 30px; display: block; }
+.top nav { display: flex; gap: 14px; flex-wrap: wrap; }
+.top nav a { color: var(--cream-2); text-decoration: none; font-size: 15px; }
+.top nav a[aria-current="page"] { color: var(--gold); font-weight: 700; }
+h1 {
+    margin: 26px 0 6px;
+    font-size: 28px;
+    line-height: 1.4;
+    color: var(--gold);
+}
+.meta { margin: 0 0 14px; font-size: 14px; color: var(--cream-2); }
+.intro { margin: 0 0 20px; font-size: 17px; color: var(--cream); }
+.prize {
+    margin: 0 0 26px;
+    padding: 16px 18px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--surface);
+}
+.prize strong { display: block; margin-bottom: 6px; color: var(--gold); font-size: 15px; }
+.prize p { margin: 0; font-size: 16px; }
+ol.clauses { list-style: none; margin: 0; padding: 0; counter-reset: clause; }
+ol.clauses > li {
+    counter-increment: clause;
+    margin: 0 0 18px;
+    padding: 14px 16px 14px 16px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--surface);
+}
+ol.clauses > li > h2 {
+    margin: 0 0 8px;
+    font-size: 18px;
+    color: var(--gold);
+    display: flex;
+    gap: 8px;
+    align-items: baseline;
+}
+ol.clauses > li > h2::before {
+    content: counter(clause) ".";
+    color: var(--teal);
+    font-weight: 700;
+    font-size: 16px;
+}
+ol.clauses ul { margin: 0; padding-inline-start: 20px; }
+ol.clauses ul li { margin: 0 0 8px; font-size: 16px; }
+ol.clauses ul li:last-child { margin-bottom: 0; }
+footer {
+    margin-top: 30px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+    font-size: 15px;
+    color: var(--cream-2);
+}
+footer p { margin: 0 0 12px; }
+.actions { display: flex; gap: 10px; flex-wrap: wrap; margin: 4px 0 16px; }
+.btn {
+    display: inline-block;
+    padding: 11px 18px;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+}
+.btn--gold { background: var(--gold); color: #23180a; }
+.btn--ghost { border: 1px solid var(--line); color: var(--cream); }
+@media (max-width: 480px) {
+    h1 { font-size: 23px; }
+    body { padding: 0 12px 32px; line-height: 1.85; }
+    ol.clauses > li { padding: 12px 14px; }
+    ol.clauses ul li { font-size: 15px; }
+}
+</style>
+    </head>
+    <body>
+        <div class="page">
+            <div class="top">
+                <a class="brand" href="./"><img src="./icon-transparent.svg" alt="" />جهبز</a>
+                <nav>
+                    <a href="./how.html" aria-current="page">طريقة اللعب</a>
+                    <a href="./rules.html">الشروط</a>
+                    <a href="./announce.html">إعلان الإطلاق</a>
+                </nav>
+            </div>
+            <h1>إزاي بتشتغل اللعبة</h1>
+            <p class="meta">آخر تحديث: 25 ديسمبر 2026</p>
+            <p class="intro">كل حاجة في المسابقة في صفحة واحدة: القواعد، المواعيد، والجايزة.</p>
+
+            <div class="prize">
+                <strong>الجايزة</strong>
+                <p>الجائزة يقدمها محمد طنطاوي، مالك التطبيق، من ماله الخاص. اللعب مجاني بالكامل، ومفيش أي مبلغ بيتدفع للدخول أو للمشاركة.</p>
+            </div>
+
+            <ol class="clauses">
+            <li>
+                <h2>إيه هي مسابقة جهبز</h2>
+                <ul>
+                    <li>مسابقة أسئلة عربية شهرية. كل يوم بتجاوب 10 أسئلة، ونقاطك بتتجمع على مدار الشهر.</li>
+                    <li>في آخر الشهر أعلى 3 لاعبين بياخدوا الجايزة: الأول 500 جنيه، والتاني 300 جنيه، والتالت 200 جنيه.</li>
+                    <li>ليلة 31 ديسمبر 2026 افتتاح بالنقط والترتيب بس، من غير أي كاش.</li>
+                    <li>المسابقة بفلوس من 1 يناير لـ31 مارس 2027، 3 شهور بس.</li>
+                    <li>جايزة رمضان 2027 زيادة على الجولات التلاتة: 500 جنيه على 5 فايزين (100 جنيه لكل واحد)، أعلى 5 في ترتيب رمضان بشرط إن كل إجاباتهم صح.</li>
+                </ul>
+            </li>
+            <li>
+                <h2>الأسئلة اليومية</h2>
+                <ul>
+                    <li>10 أسئلة كل يوم، ومحاولة واحدة في اليوم لكل حساب.</li>
+                    <li>قبل ما تبدأ تختار المجال: 5 أسئلة من مجالك و5 من مجالات تانية عشوائي، عشان محدش يحتكر الجايزة بمجال واحد.</li>
+                    <li>وقت السؤال بيتحدد من صعوبته: 10 ثواني للسهل والمتوسط، و15 ثانية لفوق المتوسط والصعب والصعب جدًا.</li>
+                    <li>لو الوقت خلص، السؤال بيتحسب غلط والتطبيق بينتقل للي بعده تلقائيًا.</li>
+                    <li>الأسئلة بتبدأ أسهل وبعدين تصعّب، وكل اللاعبين بياخدوا نفس أسئلة اليوم.</li>
+                </ul>
+            </li>
+            <li>
+                <h2>النقط والترتيب</h2>
+                <ul>
+                    <li>النقط بتتجمع على مدار الشهر، والترتيب بيتصفّر أول كل شهر.</li>
+                    <li>لو فيه تساوي في الإجابات الصح، الفايز بيتحدد بقرعة.</li>
+                    <li>الترتيب بيتقرأ من سيرفر المسابقة، مش من الجهاز، فكل اللاعبين في نفس الجدول.</li>
+                    <li>الفايز بيتحدد من ترتيب آخر يوم في الشهر، ومحمد بيتواصل معاه على رقمه المسجل.</li>
+                </ul>
+            </li>
+            <li>
+                <h2>غرف الأصحاب</h2>
+                <ul>
+                    <li>تقدر تعمل غرفة وتدعو أصحابك: لحد 8 لاعبين، ونفس أسئلة اليوم.</li>
+                    <li>كل واحد بيلعب محاولته اليومية العادية في وقته، وترتيب الغرفة بيتجمع لوحده جنب الترتيب العام.</li>
+                    <li>الغرفة مش مسابقة منفصلة ومش بتضاعف النقط: نقاطك بتتسجل مرة واحدة في الترتيب الشهري، والجايزة بتتحدد من الترتيب الشهري بس.</li>
+                </ul>
+            </li>
+            <li>
+                <h2>حسابك وبياناتك</h2>
+                <ul>
+                    <li>التسجيل باسم وموبايل، والسيرفر بيرجع لك معرّف. من غير حساب مفيش ترتيب ولا جايزة.</li>
+                    <li>رقمك مش بيظهر لحد، والترتيب بيظهر الاسم والنقاط بس.</li>
+                    <li>الحساب المكرر أو البيانات الوهمية أو محاولة التحايل على محاولة اليوم بتلغي الأهلية.</li>
+                </ul>
+            </li>
+            <li>
+                <h2>أسئلة شائعة</h2>
+                <ul>
+                    <li>عندي اعتراض على نتيجة، أعمل إيه؟ ابعت إيميل على Sophianmokhtar404@gmail.com خلال 7 أيام من إعلان النتيجة، واكتب اسمك واليوم وسبب الاعتراض. الاعتراض بيتشاف خلال 7 أيام من وصوله.</li>
+                    <li>هل اللعب مجاني؟ آه، بالكامل. مفيش رسوم دخول ولا مشاركة مدفوعة.</li>
+                    <li>الجايزة بتتصرف إمتى؟ خلال 14 يوم من التحقق من بيانات الفايز.</li>
+                </ul>
+            </li>
+            </ol>
+
+            <footer>
+                <p>الجائزة يقدمها محمد طنطاوي، مالك التطبيق، من ماله الخاص. اللعب مجاني بالكامل، ومفيش أي مبلغ بيتدفع للدخول أو للمشاركة.</p>
+                <div class="actions">
+                    <a class="btn btn--gold" href="./#/daily">ابدأ مسابقة اليوم</a>
+                    <a class="btn btn--ghost" href="./rules.html">الشروط كاملة</a>
+                </div>
+                <p>جهبز، مسابقة أسئلة عربية. المسابقة مش برعاية يوتيوب ولا جوجل ولا تابعة لهم.</p>
+            </footer>
+        </div>
+    </body>
+</html>
