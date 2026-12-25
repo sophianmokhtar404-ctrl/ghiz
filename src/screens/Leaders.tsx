@@ -70,6 +70,6 @@ export function LeadersScreen() {
             </li>)}
         </ol>}
 
-        <p className="gh-note">التعادل بيتحل بالأسرع: مجموع وقت الإجابات الأقل بيفوز.</p>
+        <p className="gh-note">لو فيه تساوي في النقط، الترتيب النهائي والفايز بيتحددوا بقرعة.</p>
     </div>;
 }
