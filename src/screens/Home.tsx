@@ -7,7 +7,7 @@ import { ModeIcon } from '../components/Icons';
 import { Ornament } from '../components/Ornament';
 import { COMPETITION } from '../competition/config';
 import { daysLeftInMonth } from '../competition/daily';
-import { phaseFor, daysUntil, OPENING_NIGHT, CASH_START } from '../competition/phase';
+import { phaseFor, daysUntil, OPENING_NIGHT } from '../competition/phase';
 import { todayKey } from '../data/daily';
 import { BrainMark } from '../components/BrainMark';
 import { visibleCategories } from '../data/categories';
@@ -53,7 +53,7 @@ export function HomeScreen() {
                     : `الأول ${arNumber(COMPETITION.distribution[0])} · التاني ${arNumber(COMPETITION.distribution[1])} · التالت ${arNumber(COMPETITION.distribution[2])} كل شهر · الكاش بيبدأ ١ يناير ٢٠٢٧`}
             </span>
             <span className="gh-card__count">
-                {phase === 'before' && `${ar(COMPETITION.dailyQuestions)} أسئلة كل يوم · ليلة الافتتاح بعد ${daysWord(daysUntil(OPENING_NIGHT, today))} (٣١/١٢ — نقاط من غير جوائز) · والكاش بيبدأ بعدها بـ${daysWord(daysUntil(CASH_START, today))}`}
+                {phase === 'before' && `${ar(COMPETITION.dailyQuestions)} أسئلة كل يوم · ليلة الافتتاح بعد ${daysWord(daysUntil(OPENING_NIGHT, today))} (٣١/١٢ — نقاط من غير جوائز)`}
                 {phase === 'opening' && `${ar(COMPETITION.dailyQuestions)} أسئلة كل يوم · الليلة افتتاحية بالنقط من غير جوائز · الكاش بيبدأ بكره ١ يناير`}
                 {phase === 'cash' && `${ar(COMPETITION.dailyQuestions)} أسئلة كل يوم · باقي ${daysWord(daysLeftInMonth())} في الشهر`}
                 {phase === 'after' && `${ar(COMPETITION.dailyQuestions)} أسئلة كل يوم · جولات الكاش خلصت`}
