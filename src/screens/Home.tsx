@@ -7,6 +7,8 @@ import { ModeIcon } from '../components/Icons';
 import { Ornament } from '../components/Ornament';
 import { COMPETITION } from '../competition/config';
 import { daysLeftInMonth } from '../competition/daily';
+import { phaseFor, daysUntil, OPENING_NIGHT, CASH_START } from '../competition/phase';
+import { todayKey } from '../data/daily';
 import { BrainMark } from '../components/BrainMark';
 import { visibleCategories } from '../data/categories';
 import { questionOfTheDay, todayLabel } from '../data/daily';
@@ -21,6 +23,8 @@ export function HomeScreen() {
     const daily = questionOfTheDay();
     const [dailyAnswered, setDailyAnswered] = useState(false);
     const available = QUESTIONS.length;
+    const today = todayKey();
+    const phase = phaseFor(today);
 
     return <div className="gh-home">
         <header className="gh-hero">
@@ -37,9 +41,16 @@ export function HomeScreen() {
         <Link className="gh-card gh-card--prize" to="/daily">
             <span className="gh-card__title">مسابقة الشهر: {arNumber(COMPETITION.totalMonthly)} جنيه</span>
             <span className="gh-card__blurb">
-                الأول {arNumber(COMPETITION.distribution[0])} · التاني {arNumber(COMPETITION.distribution[1])} · التالت {arNumber(COMPETITION.distribution[2])} · {ar(COMPETITION.months)} شهور بس
+                {phase === 'cash'
+                    ? `الأول ${arNumber(COMPETITION.distribution[0])} · التاني ${arNumber(COMPETITION.distribution[1])} · التالت ${arNumber(COMPETITION.distribution[2])} · ${ar(COMPETITION.months)} شهور بس`
+                    : `الأول ${arNumber(COMPETITION.distribution[0])} · التاني ${arNumber(COMPETITION.distribution[1])} · التالت ${arNumber(COMPETITION.distribution[2])} كل شهر · الكاش بيبدأ ١ يناير ٢٠٢٧`}
             </span>
-            <span className="gh-card__count">{ar(COMPETITION.dailyQuestions)} أسئلة كل يوم · باقي {ar(daysLeftInMonth())} يوم</span>
+            <span className="gh-card__count">
+                {phase === 'before' && `${ar(COMPETITION.dailyQuestions)} أسئلة كل يوم · ليلة الافتتاح بعد ${ar(daysUntil(OPENING_NIGHT, today))} يوم (٣١/١٢ — نقاط من غير جوائز) · الكاش بعدها بـ${ar(daysUntil(CASH_START, today))} يوم`}
+                {phase === 'opening' && `${ar(COMPETITION.dailyQuestions)} أسئلة كل يوم · الليلة افتتاحية بالنقط من غير جوائز · الكاش بيبدأ بكره ١ يناير`}
+                {phase === 'cash' && `${ar(COMPETITION.dailyQuestions)} أسئلة كل يوم · باقي ${ar(daysLeftInMonth())} يوم في الشهر`}
+                {phase === 'after' && `${ar(COMPETITION.dailyQuestions)} أسئلة كل يوم · جولات الكاش خلصت`}
+            </span>
         </Link>
 
         <p className="gh-free">اللعب مجاني بالكامل، ومفيش رسوم دخول ولا مشاركة مدفوعة.</p>
