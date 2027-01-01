@@ -300,7 +300,7 @@ export function DailyScreen({ sandbox = false }: { sandbox?: boolean } = {}) {
             <h2 className="gh-section__title">خلصت مسابقة النهاردة</h2>
             <div className="gh-score">
                 <span className="gh-score__big">{arNumber(serverPoints ?? totals.current.points)} نقطة</span>
-                <span className="gh-score__sub">وقتك: {ar(Math.round(totals.current.ms / 1000))} ثانية</span>
+                {totals.current.ms > 0 && <span className="gh-score__sub">وقتك: {ar(Math.round(totals.current.ms / 1000))} ثانية</span>}
             </div>
 
             <p className="gh-note">
