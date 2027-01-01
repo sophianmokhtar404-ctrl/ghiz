@@ -14,6 +14,40 @@ import { ar, arNumber } from '../lib/format';
 import { track } from '../analytics';
 
 type Stage = 'intro' | 'run' | 'done';
+
+// محاولة اترفعت والسيرفر مااستجابش (نت قطع): بنحتفظ بالإجابات على الجهاز عشان
+// اللاعب ما يخسرش محاولته اليومية، ويقدر يرفعها تاني من غير ما يلعب من الأول.
+const PENDING_KEY = 'ghiz.pending.v1';
+type AnswerRow = { qid: string; choice: number; usedMs: number };
+type PendingAttempt = { dateKey: string; category: string; answers: AnswerRow[] };
+
+function loadPending(dateKey: string): PendingAttempt | null {
+    try {
+        const raw = window.localStorage.getItem(PENDING_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw) as PendingAttempt;
+        if (!parsed || parsed.dateKey !== dateKey || !Array.isArray(parsed.answers) || !parsed.answers.length) return null;
+        return parsed;
+    } catch {
+        return null;
+    }
+}
+
+function savePending(pending: PendingAttempt): void {
+    try {
+        window.localStorage.setItem(PENDING_KEY, JSON.stringify(pending));
+    } catch {
+        // التخزين ممنوع: مفيش استئناف، بس اللعب نفسه شغال.
+    }
+}
+
+function clearPending(): void {
+    try {
+        window.localStorage.removeItem(PENDING_KEY);
+    } catch {
+        // تجاهل
+    }
+}
 type LoadState = 'loading' | 'ready' | 'error';
 
 // الأسئلة بتيجي من السيرفر (من غير الإجابة الصحيحة)، وبنك الأسئلة المحلي بيتستخدم
@@ -47,6 +81,7 @@ export function DailyScreen({ sandbox = false }: { sandbox?: boolean } = {}) {
     const [secondsLeft, setSecondsLeft] = useState(10);
     const [submitState, setSubmitState] = useState<'idle' | 'sending' | 'ok' | 'duplicate' | 'error'>('idle');
     const [serverPoints, setServerPoints] = useState<number | null>(null);
+    const [pending, setPending] = useState<PendingAttempt | null>(null);
     const totals = useRef({ points: 0, ms: 0 });
     const timedOut = useRef(false);
     const log = useRef<{ qid: string; choice: number; usedMs: number; correct: boolean }[]>([]);
@@ -58,6 +93,11 @@ export function DailyScreen({ sandbox = false }: { sandbox?: boolean } = {}) {
     const playedToday = sandbox ? false : playedTodayLocally();
 
     const questions = useMemo(() => (daily ?? []).map(toQuestion), [daily]);
+
+    useEffect(() => {
+        if (sandbox) return;
+        setPending(loadPending(todayKey()));
+    }, [sandbox]);
     const secondsFor = (question: Question) => daily?.find((item) => item.qid === question.id)?.seconds ?? 10;
 
     useEffect(() => {
@@ -127,31 +167,51 @@ export function DailyScreen({ sandbox = false }: { sandbox?: boolean } = {}) {
         resolve(false, 1, choice);
     };
 
-    const finish = async () => {
-        setStage('done');
-        track('daily_complete', { questions: log.current.length });
+    const send = async (payload: PendingAttempt) => {
         if (!identity) return;
         setSubmitState('sending');
         try {
             const result = await submitAnswers({
                 identity,
-                dateKey: dayKey,
-                category: categoryId,
-                answers: log.current,
+                dateKey: payload.dateKey,
+                category: payload.category,
+                answers: payload.answers,
                 roomCode: getRoomCode(),
             });
-            markPlayed(dayKey);
+            clearPending();
+            setPending(null);
+            markPlayed(payload.dateKey);
             setServerPoints(result.points);
             setSubmitState('ok');
         } catch (error) {
             const code = error instanceof Error ? error.message : 'error';
             if (code === 'already_played') {
-                markPlayed(dayKey);
+                clearPending();
+                setPending(null);
+                markPlayed(payload.dateKey);
                 setSubmitState('duplicate');
             } else {
                 setSubmitState('error');
             }
         }
+    };
+
+    const finish = async () => {
+        setStage('done');
+        track('daily_complete', { questions: log.current.length });
+        if (!identity) return;
+        const payload: PendingAttempt = { dateKey: dayKey, category: categoryId, answers: log.current };
+        savePending(payload);
+        setPending(payload);
+        await send(payload);
+    };
+
+    const resume = async () => {
+        const payload = pending ?? loadPending(dayKey);
+        if (!payload) return;
+        setStage('done');
+        setPending(payload);
+        await send(payload);
     };
 
     const next = () => {
@@ -209,6 +269,12 @@ export function DailyScreen({ sandbox = false }: { sandbox?: boolean } = {}) {
 
             {!canPlay
                 ? <p className="gh-note">{phase === 'before' ? 'الأوضاع المجانية شغالة عادي من الرئيسية لحد ما المسابقة تفتح.' : 'المسابقة خلصت، بس الترتيب لسه موجود.'}</p>
+                : pending
+                    ? <div className="gh-card">
+                        <span className="gh-card__title">عندك محاولة النهاردة ما اتسجلتش</span>
+                        <span className="gh-card__blurb">إجاباتك محفوظة على جهازك. ارفعها تاني من غير ما تلعب من الأول — محاولتك اليومية لسه مكانها.</span>
+                        <button type="button" className="gh-btn gh-btn--gold" onClick={resume}>ارفع المحاولة</button>
+                    </div>
                 : playedToday
                     ? <div className="gh-card">
                         <span className="gh-card__title">لعبت النهاردة</span>
@@ -241,8 +307,10 @@ export function DailyScreen({ sandbox = false }: { sandbox?: boolean } = {}) {
                 {submitState === 'sending' && 'بنرفع نتيجتك للسيرفر…'}
                 {submitState === 'ok' && 'النتيجة اتسجلت على السيرفر وظهرت في ترتيب الشهر.'}
                 {submitState === 'duplicate' && 'السيرفر رفض المحاولة: إنت لعبت النهاردة بالفعل.'}
-                {submitState === 'error' && 'مش قادرين نرفع النتيجة دلوقتي. جرّب تفتح الصفحة تاني وتلعب، ومفيش حاجة اتسجلت.'}
+                {submitState === 'error' && 'مش قادرين نرفع النتيجة دلوقتي — إجاباتك محفوظة على جهازك ومحاولتك اليومية لسه مكانها. جرّب ترفعها تاني.'}
             </p>
+
+            {submitState === 'error' && <button type="button" className="gh-btn gh-btn--gold" onClick={resume}>جرّب ترفع المحاولة تاني</button>}
 
             <div className="gh-card">
                 <span className="gh-card__title">تابع يوميات مصر على يوتيوب</span>
