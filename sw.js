@@ -1,5 +1,5 @@
 // service worker بسيط: تخزين هيكل التطبيق والرد منه وقت انقطاع الشبكة.
-const CACHE = 'ghiz-shell-v3';
+const CACHE = 'ghiz-shell-v4';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon.svg'];
 
 self.addEventListener('install', (event) => {
