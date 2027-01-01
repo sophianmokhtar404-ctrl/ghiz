@@ -1,11 +1,14 @@
 // جهبز: API الترتيب المركزي على Cloudflare Workers + KV.
-// - تسجيل: اسم + موبايل، والسيرفر بيرجع معرّف وسر.
+// - تسجيل: اسم + موبايل، والسيرفر بيرجع معرّف وسر. الاسم بيتثبت أول مرة ومينفعش يتغير.
+// - أسئلة اليوم بتتولد على السيرفر من غير الإجابة الصحيحة، واللاعب بيرجع إجاباته.
+// - السيرفر هو اللي بيتحقق من الإجابات ويحسب النقط، وأي محاولة بتيجي بنقط محسوبة من العميل بتترفض.
 // - محاولة يومية واحدة لكل لاعب، والسيرفر هو اللي بيرفض التانية.
-// - الترتيب بيتقرأ من السيرفر، ومجموع الوقت محفوظ للتعادل.
+import { BANK } from './bank.js';
 
 const ALLOWED_ORIGINS = [
     'https://sophianmokhtar404-ctrl.github.io',
     'http://localhost:5173',
+    'http://localhost:4173',
 ];
 
 function corsHeaders(origin) {
@@ -34,6 +37,102 @@ const TEST_NAME = /(تجربة|اختبار|sandbox|test)/i;
 const GATE_TTL_MS = 24 * 60 * 60 * 1000;
 const GATE_MAX_ATTEMPTS = 30;
 const AUTO_PURGE_AT = Date.parse('2026-12-30T18:00:00Z');
+const REGISTER_LIMIT_PER_HOUR = 12;
+
+// ------- أسئلة اليوم: نفس منطق العميل بالظبط، ومخزونة على السيرفر عشان التحقق -------
+const DAILY_MIX = [
+    { level: 'سهل', count: 3 },
+    { level: 'متوسط', count: 4 },
+    { level: 'فوق المتوسط', count: 2 },
+    { level: 'صعب', count: 1 },
+];
+const LEVEL_ORDER = ['سهل', 'متوسط', 'فوق المتوسط', 'صعب', 'صعب جدًا'];
+const RANK = { 'سهل': 1, 'متوسط': 2, 'فوق المتوسط': 3, 'صعب': 4, 'صعب جدًا': 5 };
+const POINTS_BY_DIFFICULTY = { 'سهل': 10, 'متوسط': 15, 'فوق المتوسط': 20, 'صعب': 25, 'صعب جدًا': 30 };
+const SECONDS_BY_DIFFICULTY = { 'سهل': 10, 'متوسط': 10, 'فوق المتوسط': 15, 'صعب': 15, 'صعب جدًا': 15 };
+const MAX_DAILY_POINTS = DAILY_MIX.reduce((sum, slot) => sum + (POINTS_BY_DIFFICULTY[slot.level] || 0) * slot.count, 0);
+const CATEGORIES = ['mixed', 'sport', 'cinema', 'puzzles', 'proverbs', 'trivia', 'dialect', 'riddles'];
+const QUESTIONS = BANK.map(([id, prompt, choices, difficulty, answerHash, category]) => ({ id, prompt, choices, difficulty, answerHash, category }));
+
+function mulberry32(seed) {
+    let a = seed >>> 0;
+    return () => {
+        a = (a + 0x6d2b79f5) >>> 0;
+        let t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+}
+
+function seedFrom(text) {
+    let hash = 2166136261;
+    for (let i = 0; i < text.length; i += 1) {
+        hash ^= text.charCodeAt(i);
+        hash = Math.imul(hash, 16777619) >>> 0;
+    }
+    return hash;
+}
+
+function shuffleWith(items, random) {
+    const copy = [...items];
+    for (let i = copy.length - 1; i > 0; i -= 1) {
+        const j = Math.floor(random() * (i + 1));
+        const value = copy[i];
+        copy[i] = copy[j];
+        copy[j] = value;
+    }
+    return copy;
+}
+
+function orderedByLevel(pool, seed) {
+    const random = mulberry32(seedFrom(seed));
+    const byLevel = LEVEL_ORDER.map((level) => shuffleWith(pool.filter((q) => q.difficulty === level), random));
+    const out = [];
+    let index = 0;
+    while (out.length < pool.length) {
+        for (const bucket of byLevel) {
+            if (index < bucket.length) out.push(bucket[index]);
+        }
+        index += 1;
+    }
+    return out;
+}
+
+function sliceNoRepeat(pool, start, count) {
+    if (!pool.length) return [];
+    const out = [];
+    for (let i = 0; i < count; i += 1) out.push(pool[(start + i) % pool.length]);
+    return out;
+}
+
+// نفس دالة العميل: نفس اليوم + نفس القسم = نفس الأسئلة ونفس ترتيب الاختيارات لكل اللاعبين.
+function buildDaily(dateKey, categoryId) {
+    const random = mulberry32(seedFrom(`ghiz-daily:${dateKey}:${categoryId}`));
+    const month = dateKey.slice(0, 7);
+    const day = Math.max(0, Number(dateKey.slice(8, 10)) - 1);
+    let picked = [];
+    if (categoryId === 'mixed') {
+        for (const slot of DAILY_MIX) {
+            const pool = QUESTIONS.filter((q) => q.difficulty === slot.level);
+            const ordered = orderedByLevel(pool, `ghiz-mix:${month}:${slot.level}`);
+            picked.push(...sliceNoRepeat(ordered, day * slot.count, slot.count));
+        }
+    } else {
+        const inCategory = QUESTIONS.filter((q) => q.category === categoryId);
+        const others = QUESTIONS.filter((q) => q.category !== categoryId);
+        const catOrder = orderedByLevel(inCategory, `ghiz-cat:${month}:${categoryId}`);
+        const otherOrder = orderedByLevel(others, `ghiz-others:${month}:${categoryId}`);
+        picked = [...sliceNoRepeat(catOrder, day * 5, 5), ...sliceNoRepeat(otherOrder, day * 5, 5)];
+    }
+    const wanted = DAILY_MIX.reduce((sum, slot) => sum + slot.count, 0);
+    if (picked.length < wanted) {
+        const rest = QUESTIONS.filter((q) => !picked.includes(q));
+        picked.push(...shuffleWith(rest, random).slice(0, wanted - picked.length));
+    }
+    return picked
+        .sort((a, b) => (RANK[a.difficulty] || 0) - (RANK[b.difficulty] || 0))
+        .map((q) => ({ ...q, choices: shuffleWith(q.choices, random) }));
+}
 
 function isSandboxDate(dateKey) {
     return dateKey.startsWith(SANDBOX_PREFIX);
@@ -95,6 +194,17 @@ async function purgeTestData(env) {
         }
         if (changed) await env.GHIZ.put(boardKey, JSON.stringify(board));
     }
+    // محاولات لاعيبة التجربة
+    for (const attemptKey of await listKeys(env, 'attempt:')) {
+        const parts = attemptKey.split(':');
+        const playerId = parts[2];
+        if (!playerId) continue;
+        const identity = await env.GHIZ.get(`id:${playerId}`, 'json');
+        if (identity && isTestRow({ name: identity.name })) {
+            await env.GHIZ.delete(attemptKey);
+            deleted.push(attemptKey);
+        }
+    }
     // غرف التجربة
     for (const roomKey of await listKeys(env, 'room:')) {
         const room = await env.GHIZ.get(roomKey, 'json');
@@ -127,6 +237,13 @@ async function gateState(env) {
     return { open: true, ...gate };
 }
 
+// حد بسيط على التكرار: عدّاد لكل IP لكل ساعة، للتسجيل بس.
+async function rateLimited(env, key, max, ttlSeconds) {
+    const current = Number((await env.GHIZ.get(key)) || 0);
+    if (current >= max) return true;
+    await env.GHIZ.put(key, String(current + 1), { expirationTtl: ttlSeconds });
+    return false;
+}
 
 function roomCode() {
     const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -138,6 +255,19 @@ function roomCode() {
 
 function newId() {
     return crypto.randomUUID().replace(/-/g, '').slice(0, 20);
+}
+
+function fnv1a(text) {
+    let hash = 0x811c9dc5;
+    for (let index = 0; index < text.length; index += 1) {
+        hash ^= text.charCodeAt(index);
+        hash = Math.imul(hash, 0x01000193) >>> 0;
+    }
+    return hash.toString(16).padStart(8, '0');
+}
+
+function hashChoice(questionId, choice) {
+    return fnv1a(`ghiz:v1:${questionId}|${String(choice).trim()}`);
 }
 
 export default {
@@ -156,7 +286,23 @@ export default {
         }
 
         if (url.pathname === '/health') {
-            return json({ ok: true, service: 'ghiz-api', ts: Date.now() }, 200, origin);
+            return json({ ok: true, service: 'ghiz-api', ts: Date.now(), maxDailyPoints: MAX_DAILY_POINTS }, 200, origin);
+        }
+
+        // أسئلة اليوم: من غير الإجابة الصحيحة. نفس المجموعة لكل اللاعبين في نفس اليوم والقسم.
+        if (url.pathname === '/daily' && request.method === 'GET') {
+            const dateKey = url.searchParams.get('date') || '';
+            const category = url.searchParams.get('category') || 'mixed';
+            if (!VALID_DATE.test(dateKey)) return json({ error: 'date' }, 400, origin);
+            if (!CATEGORIES.includes(category)) return json({ error: 'category' }, 400, origin);
+            const questions = buildDaily(dateKey, category).map((q) => ({
+                qid: q.id,
+                prompt: q.prompt,
+                choices: q.choices,
+                difficulty: q.difficulty,
+                seconds: SECONDS_BY_DIFFICULTY[q.difficulty] || 10,
+            }));
+            return json({ date: dateKey, category, count: questions.length, questions }, 200, origin);
         }
 
         if (url.pathname === '/gate/status' && request.method === 'GET') {
@@ -195,6 +341,9 @@ export default {
                     await env.GHIZ.put(boardKey, JSON.stringify(board));
                     removedById += 1;
                 }
+                for (const attemptKey of await listKeys(env, 'attempt:')) {
+                    if (attemptKey.includes(`:${playerId}:`)) await env.GHIZ.delete(attemptKey);
+                }
                 const identity = await env.GHIZ.get(`id:${playerId}`, 'json');
                 if (identity && identity.phone) await env.GHIZ.delete(`player:${identity.phone}`);
                 await env.GHIZ.delete(`id:${playerId}`);
@@ -203,6 +352,11 @@ export default {
         }
 
         if (url.pathname === '/register' && request.method === 'POST') {
+            const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
+            const hourKey = `rl:reg:${ip}:${new Date().toISOString().slice(0, 13)}`;
+            if (await rateLimited(env, hourKey, REGISTER_LIMIT_PER_HOUR, 3600)) {
+                return json({ error: 'rate_limited' }, 429, origin);
+            }
             const body = await request.json().catch(() => null);
             const name = String((body && body.name) || '').trim().slice(0, 30);
             const phone = String((body && body.phone) || '').trim();
@@ -210,14 +364,18 @@ export default {
             if (!VALID_PHONE.test(phone)) return json({ error: 'phone' }, 400, origin);
 
             const existing = await env.GHIZ.get(`player:${phone}`, 'json');
-            const player = existing || {
+            // الاسم بيتثبت أول مرة. إعادة التسجيل بنفس الرقم بترجّع نفس الحساب بنفس الاسم،
+            // ومينفعش حد يغيّر اسم لاعب تاني بمجرد إنه يعرف رقمه.
+            if (existing) {
+                return json({ playerId: existing.playerId, secret: existing.secret, name: existing.name, locked: true }, 200, origin);
+            }
+            const player = {
                 playerId: newId(),
                 secret: newId() + newId(),
                 phone,
                 name,
                 createdAt: new Date().toISOString(),
             };
-            player.name = name;
             const sandboxPlayer = Boolean(body && body.sandbox) && (await gateState(env)).open;
             if (sandboxPlayer) {
                 player.test = true;
@@ -233,13 +391,14 @@ export default {
             const playerId = String((body && body.playerId) || '');
             const secret = String((body && body.secret) || '');
             const dateKey = String((body && body.dateKey) || '');
-            const points = Number((body && body.points) || 0);
-            const totalMs = Number((body && body.totalMs) || 0);
+            const category = String((body && body.category) || 'mixed');
 
             const sandbox = isSandboxDate(dateKey);
             if (!playerId || !secret || (!VALID_DATE.test(dateKey) && !sandbox)) return json({ error: 'bad_request' }, 400, origin);
-            if (!Number.isFinite(points) || points < 0 || points > 300) return json({ error: 'points' }, 400, origin);
-            if (!Number.isFinite(totalMs) || totalMs < 0 || totalMs > 900000) return json({ error: 'time' }, 400, origin);
+            // أي محاولة بتيجي بنقط محسوبة من العميل بتترفض: النقط بتتحسب هنا بس.
+            if (body && body.points !== undefined) return json({ error: 'client_points' }, 400, origin);
+            if (!Array.isArray(body && body.answers)) return json({ error: 'answers' }, 400, origin);
+            if (!CATEGORIES.includes(category)) return json({ error: 'category' }, 400, origin);
 
             const identity = await env.GHIZ.get(`id:${playerId}`, 'json');
             if (!identity || identity.secret !== secret) return json({ error: 'auth' }, 403, origin);
@@ -249,25 +408,44 @@ export default {
                 if (!gate.open) return json({ error: 'gate_closed', reason: gate.reason }, 403, origin);
                 const sbKey = `sb:attempt:${playerId}:${dateKey}`;
                 if (await env.GHIZ.get(sbKey)) return json({ error: 'already_played' }, 409, origin);
-                await env.GHIZ.put(sbKey, JSON.stringify({ points, totalMs, dateKey, at: new Date().toISOString() }));
+                await env.GHIZ.put(sbKey, JSON.stringify({ dateKey, at: new Date().toISOString(), answers: body.answers.length }));
                 const next = Number(gate.attempts || 0) + 1;
                 await env.GHIZ.put('gate:state', JSON.stringify({ ...gate, attempts: next }));
                 return json({ ok: true, sandbox: true, attempts: next, max: gate.max }, 200, origin);
             }
 
+            const set = buildDaily(dateKey, category);
+            const byId = new Map(set.map((q) => [q.id, q]));
+            const answers = body.answers.slice(0, set.length);
+            if (answers.length !== set.length) return json({ error: 'incomplete' }, 400, origin);
+
+            let points = 0;
+            let totalMs = 0;
+            const times = [];
+            const seen = new Set();
+            for (const item of answers) {
+                const qid = String((item && item.qid) || '');
+                const choice = Number(item && item.choice);
+                const usedMs = Number((item && item.usedMs) || 0);
+                const question = byId.get(qid);
+                if (!question) return json({ error: 'bad_question' }, 400, origin);
+                if (seen.has(qid)) return json({ error: 'duplicate_question' }, 400, origin);
+                seen.add(qid);
+                if (!Number.isInteger(choice) || choice < -1 || choice > 3) return json({ error: 'choice' }, 400, origin);
+                if (!Number.isFinite(usedMs) || usedMs < 0) return json({ error: 'time' }, 400, origin);
+                const limit = (SECONDS_BY_DIFFICULTY[question.difficulty] || 10) * 1000 + 5000;
+                if (usedMs > limit) return json({ error: 'time' }, 400, origin);
+                const correct = choice >= 0 && hashChoice(qid, question.choices[choice]) === question.answerHash;
+                if (correct) points += POINTS_BY_DIFFICULTY[question.difficulty] || 0;
+                totalMs += usedMs;
+                times.push({ level: question.difficulty, seconds: SECONDS_BY_DIFFICULTY[question.difficulty] || 10, usedMs, correct });
+            }
+            if (points > MAX_DAILY_POINTS) return json({ error: 'points' }, 400, origin);
+
             const month = dateKey.slice(0, 7);
             const dayKey = `attempt:${month}:${playerId}:${dateKey}`;
-            const already = await env.GHIZ.get(dayKey);
-            if (already) return json({ error: 'already_played' }, 409, origin);
+            if (await env.GHIZ.get(dayKey)) return json({ error: 'already_played' }, 409, origin);
 
-            const category = String((body && body.category) || 'mixed').slice(0, 20);
-            const timesRaw = Array.isArray(body && body.times) ? body.times.slice(0, 12) : [];
-            const times = timesRaw.map((item) => ({
-                level: String((item && item.level) || '').slice(0, 12),
-                seconds: Number((item && item.seconds) || 0),
-                usedMs: Number((item && item.usedMs) || 0),
-                correct: Boolean(item && item.correct),
-            })).filter((item) => Number.isFinite(item.seconds) && Number.isFinite(item.usedMs) && item.usedMs >= 0 && item.usedMs <= 120000);
             await env.GHIZ.put(dayKey, JSON.stringify({ points, totalMs, category, times, at: new Date().toISOString() }));
 
             const boardKey = `board:${month}`;
@@ -296,7 +474,7 @@ export default {
                 }
             }
 
-            return json({ ok: true, entry }, 200, origin);
+            return json({ ok: true, points, totalMs, entry }, 200, origin);
         }
 
         if (url.pathname === '/bonus' && request.method === 'POST') {
@@ -322,7 +500,6 @@ export default {
             await env.GHIZ.put(boardKey, JSON.stringify(board));
             return json({ ok: true, points: board[playerId].points }, 200, origin);
         }
-
 
         if (url.pathname === '/room' && request.method === 'POST') {
             const body = await request.json().catch(() => null);

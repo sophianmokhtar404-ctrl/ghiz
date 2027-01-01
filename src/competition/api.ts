@@ -22,30 +22,44 @@ async function post<T>(path: string, body: unknown): Promise<T> {
 }
 
 export async function registerPlayer(name: string, phone: string): Promise<Identity> {
-    const data = await post<{ playerId: string; secret: string; name: string }>('/register', { name, phone });
+    const data = await post<{ playerId: string; secret: string; name: string; locked?: boolean }>('/register', { name, phone });
+    // الاسم اللي السيرفر بيرجّعه هو المعتمد: الاسم بيتثبت أول مرة ومينفعش يتغير.
     return { playerId: data.playerId, secret: data.secret, name: data.name, phone };
 }
 
-export async function submitAttempt(input: {
+export type DailyQuestion = {
+    qid: string;
+    prompt: string;
+    choices: string[];
+    difficulty: string;
+    seconds: number;
+};
+
+// أسئلة اليوم بتيجي من السيرفر من غير الإجابة الصحيحة: السيرفر هو المرجع في النقط.
+export async function fetchDailyQuestions(dateKey: string, category: string): Promise<DailyQuestion[]> {
+    const response = await fetch(`${API_BASE}/daily?date=${encodeURIComponent(dateKey)}&category=${encodeURIComponent(category)}`);
+    if (!response.ok) throw new Error(`http_${response.status}`);
+    const data = (await response.json()) as { questions?: DailyQuestion[] };
+    return data.questions ?? [];
+}
+
+// بنبعت إجاباتنا وأوقاتنا بس. النقط بتتحسب على السيرفر، ومفيش أي رقم نقط بيتبعت من هنا.
+export async function submitAnswers(input: {
     identity: Identity;
     dateKey: string;
-    points: number;
-    totalMs: number;
-    category?: string;
+    category: string;
+    answers: { qid: string; choice: number; usedMs: number }[];
     roomCode?: string | null;
-    times?: { level: string; seconds: number; usedMs: number; correct: boolean }[];
-}): Promise<{ ok: true }> {
-    await post<{ ok: true }>('/attempt', {
+}): Promise<{ ok: true; points: number }> {
+    const data = await post<{ ok: true; points: number }>('/attempt', {
         playerId: input.identity.playerId,
         secret: input.identity.secret,
         dateKey: input.dateKey,
-        points: input.points,
-        totalMs: input.totalMs,
-        category: input.category ?? 'mixed',
+        category: input.category,
+        answers: input.answers,
         roomCode: input.roomCode ?? '',
-        times: input.times ?? [],
     });
-    return { ok: true };
+    return { ok: true, points: data.points ?? 0 };
 }
 
 export async function openSandboxGate(key: string, maxAttempts = 30): Promise<{ open: boolean; expiresAt?: number; max?: number }> {

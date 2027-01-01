@@ -12,6 +12,7 @@ export function AccountScreen() {
     const [error, setError] = useState('');
     const [busy, setBusy] = useState(false);
     const [saved, setSaved] = useState(false);
+    const [nameLocked, setNameLocked] = useState(false);
 
     const submit = async (event: React.FormEvent) => {
         event.preventDefault();
@@ -28,6 +29,7 @@ export function AccountScreen() {
         try {
             const created = await registerPlayer(name.trim(), phone.trim());
             setIdentity(created);
+            setNameLocked(created.name !== name.trim());
             setSaved(true);
         } catch (submitError) {
             const code = submitError instanceof Error ? submitError.message : 'unknown';
@@ -58,7 +60,9 @@ export function AccountScreen() {
 
         {saved && <div className="gh-card">
             <span className="gh-card__title">اتسجلت على السيرفر</span>
-            <span className="gh-card__blurb">اسمك ورقمك اتسجلوا، وتقدر تبدأ مسابقة النهاردة.</span>
+            <span className="gh-card__blurb">{nameLocked
+                ? `الرقم ده متسجل قبل كده باسم «${identity?.name ?? ''}»، والاسم بيتثبت أول مرة ومينفعش يتغير.`
+                : 'اسمك ورقمك اتسجلوا، وتقدر تبدأ مسابقة النهاردة.'}</span>
             <button type="button" className="gh-btn gh-btn--gold" onClick={() => navigate('/daily')}>روح للمسابقة اليومية</button>
         </div>}
 
