@@ -176,6 +176,7 @@ async function purgeTestData(env) {
     }
     // لاعيبة التجربة من الترتيب الحقيقي
     const removedPlayers = [];
+    const testPlayerIds = new Set();
     for (const boardKey of await listKeys(env, 'board:')) {
         if (!/^board:\d{4}-\d{2}$/.test(boardKey)) continue;
         const board = (await env.GHIZ.get(boardKey, 'json')) || {};
@@ -185,6 +186,7 @@ async function purgeTestData(env) {
             delete board[playerId];
             changed = true;
             removedPlayers.push(playerId);
+            testPlayerIds.add(playerId);
             const identity = await env.GHIZ.get(`id:${playerId}`, 'json');
             if (identity && identity.phone) {
                 await env.GHIZ.delete(`player:${identity.phone}`);
@@ -194,13 +196,12 @@ async function purgeTestData(env) {
         }
         if (changed) await env.GHIZ.put(boardKey, JSON.stringify(board));
     }
-    // محاولات لاعيبة التجربة
+    // محاولات لاعيبة التجربة (بعد ما جمعنا المعرّفات قبل حذف id:)
     for (const attemptKey of await listKeys(env, 'attempt:')) {
         const parts = attemptKey.split(':');
         const playerId = parts[2];
         if (!playerId) continue;
-        const identity = await env.GHIZ.get(`id:${playerId}`, 'json');
-        if (identity && isTestRow({ name: identity.name })) {
+        if (testPlayerIds.has(playerId)) {
             await env.GHIZ.delete(attemptKey);
             deleted.push(attemptKey);
         }
